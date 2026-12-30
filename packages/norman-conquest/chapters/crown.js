@@ -129,7 +129,6 @@ exports.crown = {
     crossings: [exports.LONDON_BRIDGE, exports.WALLINGFORD],
     builds: [
         [Civilizations_1.WilliamsNormandy, [Units_1.NormanFoot, Units_1.NormanArcher, Units_1.NormanKnight, CityImprovements_1.NormanCastle]],
-        [Civilizations_1.HaroldsEngland, [Units_1.Fyrdman]],
     ],
     objectives: (0, objectives_1.story)('crown', (0, objectives_1.fallen)(Units_1.DukeWilliam), [
         { id: 'dover', condition: (0, objectives_1.holds)(exports.DOVER.x, exports.DOVER.y) },

@@ -171,7 +171,6 @@ export const crown: Chapter = {
   crossings: [LONDON_BRIDGE, WALLINGFORD],
   builds: [
     [WilliamsNormandy, [NormanFoot, NormanArcher, NormanKnight, NormanCastle]],
-    [HaroldsEngland, [Fyrdman]],
   ],
   objectives: story('crown', fallen(DukeWilliam), [
     { id: 'dover', condition: holds(DOVER.x, DOVER.y) },

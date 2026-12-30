@@ -99,7 +99,10 @@ exports.senlac = {
                 id: 'the-last-of-the-shires',
                 civilization: Civilizations_1.HaroldsEngland,
                 turn: 9,
-                units: (0, ground_1.line)(Units_1.Fyrdman, 1, 10, 11, 12, 13, 14),
+                units: [
+                    ...(0, ground_1.line)(Units_1.Fyrdman, 1, 10, 11, 12, 13, 14),
+                    ...(0, ground_1.line)(Units_1.Huscarl, 2, 12),
+                ],
             },
             { ...FRESH_HORSES, turn: 14 },
         ],

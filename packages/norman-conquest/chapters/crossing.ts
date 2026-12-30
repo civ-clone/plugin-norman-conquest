@@ -56,7 +56,7 @@ export const crossing: Chapter = {
         choosable: true,
         start: at(16, 16),
         government: Monarchy,
-        gold: 60,
+        gold: 120,
         cities: [
           { name: 'Saint-Valery', at: at(18, 16), capital: true, size: 3 },
         ],
@@ -97,7 +97,7 @@ export const crossing: Chapter = {
         id: 'men-of-sussex',
         civilization: HaroldsEngland,
         turn: 8,
-        units: line(Fyrdman, 2, 9, 11, 13),
+        units: [...line(Fyrdman, 2, 9, 11, 13), ...line(Huscarl, 2, 10)],
       },
       {
         id: 'men-of-kent',
@@ -109,13 +109,15 @@ export const crossing: Chapter = {
         id: 'harolds-riders',
         civilization: HaroldsEngland,
         turn: 15,
-        units: [...line(Huscarl, 2, 12, 14), ...line(Fyrdman, 2, 11, 13, 15)],
+        units: [
+          ...line(Huscarl, 2, 12, 13, 14),
+          ...line(Fyrdman, 2, 11, 13, 15),
+        ],
       },
     ],
   },
   builds: [
     [WilliamsNormandy, [NormanFoot, NormanArcher, NormanKnight, NormanCastle]],
-    [HaroldsEngland, [Fyrdman]],
   ],
   objectives: story('crossing', fallen(DukeWilliam), [
     {

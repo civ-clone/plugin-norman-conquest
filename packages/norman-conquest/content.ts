@@ -205,7 +205,10 @@ const removeCiv1 = (game: Game): void => {
 };
 
 /** The soldiers of 1066 in place of everything of Civilization's, and how they fight. */
-export const registerContent = (game: Game, { builds = [], hitPoints = [] }: Chapter): void => {
+export const registerContent = (
+  game: Game,
+  { builds = [], hitPoints = [] }: Chapter
+): void => {
   const rules = game.rules;
 
   removeCiv1(game);

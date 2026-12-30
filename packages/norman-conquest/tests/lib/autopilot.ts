@@ -26,6 +26,7 @@ import { LEFT_WING, RIDGE } from '../../chapters/senlac';
 import Field, { apart, isIn } from '../../Field';
 import Game from '@civ-clone/core-game/Game';
 import { NormanCastle } from '../../CityImprovements';
+import { Gold } from '@civ-clone/civ1-treasury/Yields';
 import Player from '@civ-clone/core-player/Player';
 import Unit from '@civ-clone/core-unit/Unit';
 import { YORK } from '../../chapters/fulford';
@@ -217,6 +218,10 @@ export const beforeTurn = (
       build.building()?.item() !== (NormanCastle as any)
     ) {
       build.build(NormanCastle as any);
+    }
+
+    if (build.building()?.item() === (NormanCastle as any)) {
+      game.playerTreasuries.getByPlayerAndType(player, Gold).buy(city);
     }
   }
 };

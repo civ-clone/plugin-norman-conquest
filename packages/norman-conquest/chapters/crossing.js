@@ -45,7 +45,7 @@ exports.crossing = {
                 choosable: true,
                 start: (0, ground_1.at)(16, 16),
                 government: Governments_1.Monarchy,
-                gold: 60,
+                gold: 120,
                 cities: [
                     { name: 'Saint-Valery', at: (0, ground_1.at)(18, 16), capital: true, size: 3 },
                 ],
@@ -86,7 +86,7 @@ exports.crossing = {
                 id: 'men-of-sussex',
                 civilization: Civilizations_1.HaroldsEngland,
                 turn: 8,
-                units: (0, ground_1.line)(Units_1.Fyrdman, 2, 9, 11, 13),
+                units: [...(0, ground_1.line)(Units_1.Fyrdman, 2, 9, 11, 13), ...(0, ground_1.line)(Units_1.Huscarl, 2, 10)],
             },
             {
                 id: 'men-of-kent',
@@ -98,13 +98,15 @@ exports.crossing = {
                 id: 'harolds-riders',
                 civilization: Civilizations_1.HaroldsEngland,
                 turn: 15,
-                units: [...(0, ground_1.line)(Units_1.Huscarl, 2, 12, 14), ...(0, ground_1.line)(Units_1.Fyrdman, 2, 11, 13, 15)],
+                units: [
+                    ...(0, ground_1.line)(Units_1.Huscarl, 2, 12, 13, 14),
+                    ...(0, ground_1.line)(Units_1.Fyrdman, 2, 11, 13, 15),
+                ],
             },
         ],
     },
     builds: [
         [Civilizations_1.WilliamsNormandy, [Units_1.NormanFoot, Units_1.NormanArcher, Units_1.NormanKnight, CityImprovements_1.NormanCastle]],
-        [Civilizations_1.HaroldsEngland, [Units_1.Fyrdman]],
     ],
     objectives: (0, objectives_1.story)('crossing', (0, objectives_1.fallen)(Units_1.DukeWilliam), [
         {

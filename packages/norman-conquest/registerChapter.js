@@ -56,6 +56,13 @@ exports.SWITCHED_OFF = [
     'civ1-player:unit/destroyed/defeat-when-no-cities',
     'civ1-player:city/lost/defeat-when-last-city',
     'civ1-game-end:turn/end/conquest',
+    // No town grows or starves in a few weeks.
+    'civ1-city:city/food-storage/grow',
+    'civ1-city:city/food-exhausted/shrink',
+    // A town that changes hands is the same town: none is wiped off the map, and nobody's realm falls in two.
+    'civ1-city:city/captured/shrink',
+    'civ1-city:unit/defeated/shrink-defended-city',
+    'civ1-game-end:city/captured/civil-war',
     // A beaten man is one man: those beside him in the line stand.
     'civ1-unit:unit/defeated/destroy-stack',
 ];

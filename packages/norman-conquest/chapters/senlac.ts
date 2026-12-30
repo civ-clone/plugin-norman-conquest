@@ -123,7 +123,10 @@ export const senlac: Chapter = {
         id: 'the-last-of-the-shires',
         civilization: HaroldsEngland,
         turn: 9,
-        units: line(Fyrdman, 1, 10, 11, 12, 13, 14),
+        units: [
+          ...line(Fyrdman, 1, 10, 11, 12, 13, 14),
+          ...line(Huscarl, 2, 12),
+        ],
       },
       { ...FRESH_HORSES, turn: 14 },
     ],
