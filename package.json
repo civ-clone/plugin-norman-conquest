@@ -42,6 +42,7 @@
     "@civ-clone/base-unit-action-establish-embassy": "^0.1.0",
     "@civ-clone/base-unit-action-explore": "^0.1.0",
     "@civ-clone/base-unit-action-steal-technology": "^0.1.0",
+    "@civ-clone/base-unit-improvement-fortified": "^0.1.0",
     "@civ-clone/base-unit-trait-carries": "^0.1.0",
     "@civ-clone/base-unit-trait-fortifies": "^0.1.0",
     "@civ-clone/base-unit-trait-founds-cities": "^0.1.0",

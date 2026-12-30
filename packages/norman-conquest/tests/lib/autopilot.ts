@@ -122,10 +122,10 @@ const PLAYS: { [chapter: string]: Plays } = {
         ? hold(0.5)
         : turn % 2 === 0 && turn < 14 && beside
         ? { type: 'withdraw', to: field.tile(at(unit.tile().x(), 11)) }
-        : go(foe.tile(), turn > 12 ? 0.3 : 0.45);
+        : go(foe.tile(), turn > 12 ? 0.05 : 0.45);
     }
 
-    return turn < 2 ? hold(0.5) : go(foe.tile(), turn > 12 ? 0.3 : 0.45);
+    return turn < 2 ? hold(0.5) : go(foe.tile(), turn > 12 ? 0.05 : 0.45);
   },
   crown: (unit, field, done) => {
     const william = unit instanceof DukeWilliam;

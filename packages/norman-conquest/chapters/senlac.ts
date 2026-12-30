@@ -33,6 +33,17 @@ export const RIDGE: Position[] = tilesOf(terrain, 'h', [0, 0, 25, 8]),
 /** Where the Bretons stood, on the Norman left. */
 export const LEFT_WING = { x: 5, y: 9, width: 6, height: 5 };
 
+/** Horses were killed under them, and they found others: the last of them come on late in the day. */
+const FRESH_HORSES = {
+  id: 'fresh-horses',
+  civilization: WilliamsNormandy,
+  turn: 11,
+  units: [
+    ...line(NormanKnight, 14, 8, 10, 14, 16),
+    ...line(NormanFoot, 14, 9, 13, 15),
+  ],
+};
+
 const field = (chapter: 'senlac' | 'hastings', english: boolean): Scenario => ({
   id: `norman-conquest-${chapter}`,
   map: mapOf(chapter, terrain),
@@ -105,9 +116,16 @@ export const senlac: Chapter = {
       {
         id: 'still-coming-in',
         civilization: HaroldsEngland,
-        turn: 5,
-        units: line(Fyrdman, 1, 11, 12, 13),
+        turn: 4,
+        units: [...line(Fyrdman, 1, 11, 12, 13), ...line(Huscarl, 2, 11, 12)],
       },
+      {
+        id: 'the-last-of-the-shires',
+        civilization: HaroldsEngland,
+        turn: 9,
+        units: line(Fyrdman, 1, 10, 11, 12, 13, 14),
+      },
+      { ...FRESH_HORSES, turn: 14 },
     ],
   },
   objectives: story(
@@ -187,7 +205,7 @@ export const hastings: Chapter = {
   id: 'hastings',
   person: WilliamsNormandy,
   open: true,
-  scenario: field('hastings', false),
+  scenario: { ...field('hastings', false), arrivals: [FRESH_HORSES] },
   objectives: story('hastings', fallen(DukeWilliam), [
     {
       id: 'kill-harold',
@@ -217,8 +235,7 @@ export const hastings: Chapter = {
     if (place === null || place === unit.tile()) {
       return {
         type: 'hold',
-        odds: unit instanceof KingHarold ? 0.95 : 0.6,
-        dig: true,
+        odds: unit instanceof KingHarold ? 0.97 : 0.85,
       };
     }
 

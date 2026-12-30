@@ -63,6 +63,7 @@
     "@civ-clone/base-terrain-plains": "^0.1.0",
     "@civ-clone/base-terrain-river": "^0.1.0",
     "@civ-clone/base-terrain-swamp": "^0.1.0",
+    "@civ-clone/base-unit-improvement-fortified": "^0.1.0",
     "@civ-clone/base-unit-trait-carries": "^0.1.0",
     "@civ-clone/base-unit-trait-fortifies": "^0.1.0",
     "@civ-clone/base-unit-type-fortifiable": "^0.1.0",

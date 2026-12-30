@@ -14,11 +14,13 @@ const Yields_1 = require("@civ-clone/core-unit-transport/Yields");
 const Carries_1 = __importDefault(require("@civ-clone/base-unit-trait-carries/Carries"));
 const Criterion_1 = __importDefault(require("@civ-clone/core-rule/Criterion"));
 const Effect_1 = __importDefault(require("@civ-clone/core-rule/Effect"));
+const Fortified_1 = __importDefault(require("@civ-clone/base-unit-improvement-fortified/UnitImprovements/Fortified"));
 const Fortifies_1 = __importDefault(require("@civ-clone/base-unit-trait-fortifies/Fortifies"));
 const Land_1 = __importDefault(require("@civ-clone/base-unit-type-land/Land"));
 const Low_1 = __importDefault(require("@civ-clone/core-rule/Priorities/Low"));
 const CityImprovements_1 = require("./CityImprovements");
 const Strength_1 = __importDefault(require("@civ-clone/core-unit/Rules/Strength"));
+const strength_1 = require("@civ-clone/civ1-unit/Rules/Unit/strength");
 const BuildCost_1 = require("@civ-clone/core-city-build/Rules/BuildCost");
 const UnitTraits_1 = require("@civ-clone/core-unit/Rules/UnitTraits");
 /** Begins the id of every rule of the campaign's that isn't one chapter's. */
@@ -27,8 +29,8 @@ exports.ID = 'norman-conquest';
 exports.UNITS = [
     [Units_1.Huscarl, 4, 2, 1, 24],
     [Units_1.Fyrdman, 2, 1, 1, 16],
-    [Units_1.NormanKnight, 6, 2, 2, 20],
-    [Units_1.NormanFoot, 4, 2, 1, 20],
+    [Units_1.NormanKnight, 6, 3, 2, 20],
+    [Units_1.NormanFoot, 4, 3, 1, 20],
     [Units_1.NormanArcher, 4, 1, 1, 16],
     [Units_1.NormanShip, 0, 1, 5, 20],
     [Units_1.NorseWarrior, 3, 2, 1, 20],
@@ -155,7 +157,12 @@ const registerContent = (game, { builds = [], hitPoints = [] }) => {
     rules.register(new Yield_1.Yield(`${exports.ID}:unit/yield/capacity/NormanShip`, new Criterion_1.default((unit, unitYield) => unitYield instanceof Yields_1.Capacity), new Criterion_1.default((unit) => unit instanceof Units_1.NormanShip), new Effect_1.default((unit, unitYield) => unitYield.set(exports.SHIP_CAPACITY))), ...(0, base_battle_1.combatRules)(game, {
         ...exports.COMBAT,
         hitPoints: [...exports.COMBAT.hitPoints, ...hitPoints],
-    }), ...(0, base_battle_1.feintRules)(game, exports.FEINT), new Strength_1.default(`${exports.ID}:unit/strength/castle`, new Low_1.default(), new Effect_1.default((attacker, defender, attack, defence) => {
+    }), ...(0, base_battle_1.feintRules)(game, exports.FEINT), 
+    // A line of men gains nothing by digging in: what shelters them is each other. Fortifying is how a unit is told to
+    //  stay where it is and no more, so what Civilization gives for it is taken back.
+    new Strength_1.default(`${exports.ID}:unit/strength/no-digging-in`, new Low_1.default(), new Criterion_1.default((attacker, defender) => game.unitImprovements
+        .getByUnit(defender)
+        .some((improvement) => improvement instanceof Fortified_1.default)), new Effect_1.default((attacker, defender, attack, defence) => defence.add(defence.value() * (1 / strength_1.fortifiedMultiplier - 1), 'NoDiggingIn'))), new Strength_1.default(`${exports.ID}:unit/strength/castle`, new Low_1.default(), new Effect_1.default((attacker, defender, attack, defence) => {
         const city = game.cities.getByTile(defender.tile());
         if (city !== null &&
             game.cityImprovements

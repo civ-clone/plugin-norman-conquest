@@ -19,6 +19,16 @@ exports.DUSK = 19;
 exports.RIDGE = (0, ground_1.tilesOf)(maps_1.senlac, 'h', [0, 0, 25, 8]), exports.RIDGE_AREA = { x: 5, y: 4, width: 16, height: 5 }, exports.RIDGE_LOST = 3;
 /** Where the Bretons stood, on the Norman left. */
 exports.LEFT_WING = { x: 5, y: 9, width: 6, height: 5 };
+/** Horses were killed under them, and they found others: the last of them come on late in the day. */
+const FRESH_HORSES = {
+    id: 'fresh-horses',
+    civilization: Civilizations_1.WilliamsNormandy,
+    turn: 11,
+    units: [
+        ...(0, ground_1.line)(Units_1.NormanKnight, 14, 8, 10, 14, 16),
+        ...(0, ground_1.line)(Units_1.NormanFoot, 14, 9, 13, 15),
+    ],
+};
 const field = (chapter, english) => ({
     id: `norman-conquest-${chapter}`,
     map: (0, ground_1.mapOf)(chapter, maps_1.senlac),
@@ -82,9 +92,16 @@ exports.senlac = {
             {
                 id: 'still-coming-in',
                 civilization: Civilizations_1.HaroldsEngland,
-                turn: 5,
-                units: (0, ground_1.line)(Units_1.Fyrdman, 1, 11, 12, 13),
+                turn: 4,
+                units: [...(0, ground_1.line)(Units_1.Fyrdman, 1, 11, 12, 13), ...(0, ground_1.line)(Units_1.Huscarl, 2, 11, 12)],
             },
+            {
+                id: 'the-last-of-the-shires',
+                civilization: Civilizations_1.HaroldsEngland,
+                turn: 9,
+                units: (0, ground_1.line)(Units_1.Fyrdman, 1, 10, 11, 12, 13, 14),
+            },
+            { ...FRESH_HORSES, turn: 14 },
         ],
     },
     objectives: (0, objectives_1.story)('senlac', {
@@ -148,7 +165,7 @@ exports.hastings = {
     id: 'hastings',
     person: Civilizations_1.WilliamsNormandy,
     open: true,
-    scenario: field('hastings', false),
+    scenario: { ...field('hastings', false), arrivals: [FRESH_HORSES] },
     objectives: (0, objectives_1.story)('hastings', (0, objectives_1.fallen)(Units_1.DukeWilliam), [
         {
             id: 'kill-harold',
@@ -177,8 +194,7 @@ exports.hastings = {
         if (place === null || place === unit.tile()) {
             return {
                 type: 'hold',
-                odds: unit instanceof Units_1.KingHarold ? 0.95 : 0.6,
-                dig: true,
+                odds: unit instanceof Units_1.KingHarold ? 0.97 : 0.85,
             };
         }
         // Whoever is off the ridge goes back to it.

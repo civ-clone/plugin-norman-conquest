@@ -40,6 +40,7 @@ import City from '@civ-clone/core-city/City';
 import CityImprovement from '@civ-clone/core-city-improvement/CityImprovement';
 import Criterion from '@civ-clone/core-rule/Criterion';
 import Effect from '@civ-clone/core-rule/Effect';
+import Fortified from '@civ-clone/base-unit-improvement-fortified/UnitImprovements/Fortified';
 import Fortifies from '@civ-clone/base-unit-trait-fortifies/Fortifies';
 import Game from '@civ-clone/core-game/Game';
 import Land from '@civ-clone/base-unit-type-land/Land';
@@ -48,6 +49,7 @@ import { NormanCastle } from './CityImprovements';
 import { Requirement } from '@civ-clone/core-requirement/Requirement';
 import Strength from '@civ-clone/core-unit/Rules/Strength';
 import Unit from '@civ-clone/core-unit/Unit';
+import { fortifiedMultiplier } from '@civ-clone/civ1-unit/Rules/Unit/strength';
 import { buildCost } from '@civ-clone/core-city-build/Rules/BuildCost';
 import { unitTraits } from '@civ-clone/core-unit/Rules/UnitTraits';
 
@@ -58,8 +60,8 @@ export const ID = 'norman-conquest';
 export const UNITS: [typeof Unit, number, number, number, number][] = [
   [Huscarl, 4, 2, 1, 24],
   [Fyrdman, 2, 1, 1, 16],
-  [NormanKnight, 6, 2, 2, 20],
-  [NormanFoot, 4, 2, 1, 20],
+  [NormanKnight, 6, 3, 2, 20],
+  [NormanFoot, 4, 3, 1, 20],
   [NormanArcher, 4, 1, 1, 16],
   [NormanShip as unknown as typeof Unit, 0, 1, 5, 20],
   [NorseWarrior, 3, 2, 1, 20],
@@ -243,6 +245,29 @@ export const registerContent = (game: Game, { builds = [], hitPoints = [] }: Cha
       hitPoints: [...COMBAT.hitPoints!, ...hitPoints],
     }),
     ...feintRules(game, FEINT),
+    // A line of men gains nothing by digging in: what shelters them is each other. Fortifying is how a unit is told to
+    //  stay where it is and no more, so what Civilization gives for it is taken back.
+    new Strength(
+      `${ID}:unit/strength/no-digging-in`,
+      new Low(),
+      new Criterion((attacker: Unit, defender: Unit): boolean =>
+        game.unitImprovements
+          .getByUnit(defender)
+          .some((improvement) => improvement instanceof Fortified)
+      ),
+      new Effect(
+        (
+          attacker: Unit,
+          defender: Unit,
+          attack: Attack,
+          defence: Defence
+        ): void =>
+          defence.add(
+            defence.value() * (1 / fortifiedMultiplier - 1),
+            'NoDiggingIn'
+          )
+      )
+    ),
     new Strength(
       `${ID}:unit/strength/castle`,
       new Low(),
