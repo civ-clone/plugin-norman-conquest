@@ -32,6 +32,7 @@ exports.stamfordBridge = {
             firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 9, day: 25, hour: 9 }),
             yearsPerTurn: (0, core_scenario_1.daysPerTurn)(1 / 48, 1066),
             lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 9, day: 25, hour: 21 }),
+            lastYearReason: objectives_1.LOST_REASON,
         },
         seats: [
             {

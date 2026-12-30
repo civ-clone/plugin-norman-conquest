@@ -1,7 +1,16 @@
 import Chapter from '../Chapter';
 import Game from '@civ-clone/core-game/Game';
-export declare const HASTINGS: import("@civ-clone/core-scenario").Position, ROMNEY: import("@civ-clone/core-scenario").Position, DOVER: import("@civ-clone/core-scenario").Position, CANTERBURY: import("@civ-clone/core-scenario").Position, WINCHESTER: import("@civ-clone/core-scenario").Position, WALLINGFORD: import("@civ-clone/core-scenario").Position, BERKHAMSTED: import("@civ-clone/core-scenario").Position, LONDON: import("@civ-clone/core-scenario").Position, LONDON_BRIDGE: import("@civ-clone/core-scenario").Position;
-export declare const SUBMISSION_RULE = "norman-conquest-crown:objective/submission";
+export declare const HASTINGS: import('@civ-clone/core-scenario').Position,
+  ROMNEY: import('@civ-clone/core-scenario').Position,
+  DOVER: import('@civ-clone/core-scenario').Position,
+  CANTERBURY: import('@civ-clone/core-scenario').Position,
+  WINCHESTER: import('@civ-clone/core-scenario').Position,
+  WALLINGFORD: import('@civ-clone/core-scenario').Position,
+  BERKHAMSTED: import('@civ-clone/core-scenario').Position,
+  LONDON: import('@civ-clone/core-scenario').Position,
+  LONDON_BRIDGE: import('@civ-clone/core-scenario').Position;
+export declare const SUBMISSION_RULE =
+  'norman-conquest-crown:objective/submission';
 /** The towns of England that hold out give up, and those in arms go home. */
 export declare const submit: (game: Game) => void;
 /**

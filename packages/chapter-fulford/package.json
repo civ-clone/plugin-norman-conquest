@@ -18,8 +18,8 @@
         "@civ-clone/norman-conquest-fulford"
       ],
       "offered": false,
-      "listed": false,
       "scenario": {
+        "listed": false,
         "seats": [
           {
             "civilization": "HaroldsEngland",

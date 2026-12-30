@@ -18,8 +18,8 @@
         "@civ-clone/norman-conquest-crossing"
       ],
       "offered": false,
-      "listed": false,
       "scenario": {
+        "listed": false,
         "seats": [
           {
             "civilization": "WilliamsNormandy",

@@ -11,7 +11,7 @@ import { HaroldGodwinson, WilliamOfNormandy } from '../Leaders';
 import { HaroldsEngland, WilliamsNormandy } from '../Civilizations';
 import { Scenario, daysPerTurn, yearOfDate } from '@civ-clone/core-scenario';
 import { at, landmark, line, mapOf, roadThrough, tilesOf } from './ground';
-import { fallen, story } from '../objectives';
+import { LOST_REASON, fallen, story } from '../objectives';
 import Chapter from '../Chapter';
 import { FEW_IN_AREA } from '../objectives';
 import { Monarchy } from '@civ-clone/civ1-government/Governments';
@@ -51,6 +51,7 @@ const field = (chapter: 'senlac' | 'hastings', english: boolean): Scenario => ({
     firstYear: yearOfDate({ year: 1066, month: 10, day: 14, hour: 9 }),
     yearsPerTurn: daysPerTurn(1 / 48, 1066),
     lastYear: yearOfDate({ year: 1066, month: 10, day: 14, hour: 18 }),
+    lastYearReason: LOST_REASON,
   },
   seats: [
     {

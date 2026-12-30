@@ -7,9 +7,9 @@ import Game from '@civ-clone/core-game/Game';
 export declare const SWITCHED_OFF: string[];
 /** The ids of the rules a chapter adds, besides those of its scenario, its objectives and its battles. */
 export declare const chapterRuleIds: (id: string) => {
-    noTalks: string;
-    opening: string;
-    rivers: string;
+  noTalks: string;
+  opening: string;
+  rivers: string;
 };
 /**
  * Opens `chapter` in `game`: everything of Civilization's that has no place in 1066 taken out, its sides, soldiers and

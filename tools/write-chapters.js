@@ -42,8 +42,8 @@ chapters.forEach(({ id, scenario }) => {
         extends: 'civ1',
         plugins: [name],
         offered: false,
-        listed: false,
         scenario: {
+          listed: false,
           seats: scenario.seats.map(({ civilization, leaders, choosable }) => ({
             civilization: civilization.name,
             leader: leaders[0].name,

@@ -18,8 +18,8 @@
         "@civ-clone/norman-conquest-senlac"
       ],
       "offered": false,
-      "listed": false,
       "scenario": {
+        "listed": false,
         "seats": [
           {
             "civilization": "HaroldsEngland",

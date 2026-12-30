@@ -37,6 +37,7 @@ exports.crossing = {
             firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 9, day: 25 }),
             yearsPerTurn: (0, core_scenario_1.daysPerTurn)(1, 1066),
             lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 20 }),
+            lastYearReason: objectives_1.LOST_REASON,
         },
         seats: [
             {
@@ -56,7 +57,7 @@ exports.crossing = {
                     ...(0, ground_1.line)(Units_1.NormanKnight, 17, 15),
                     ...(0, ground_1.line)(Units_1.NormanFoot, 17, 14, 16, 17),
                     ...(0, ground_1.line)(Units_1.NormanFoot, 16, 18),
-                    ...(0, ground_1.line)(Units_1.NormanArcher, 16, 14, 17),
+                    ...(0, ground_1.line)(Units_1.NormanArcher, 16, 17, 17),
                     ...(0, ground_1.line)(Units_1.NormanArcher, 17, 13, 18),
                 ],
             },

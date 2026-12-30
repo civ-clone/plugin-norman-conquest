@@ -36,6 +36,7 @@ const field = (chapter, english) => ({
         firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 14, hour: 9 }),
         yearsPerTurn: (0, core_scenario_1.daysPerTurn)(1 / 48, 1066),
         lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 14, hour: 18 }),
+        lastYearReason: objectives_1.LOST_REASON,
     },
     seats: [
         {

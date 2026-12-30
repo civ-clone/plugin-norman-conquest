@@ -11,7 +11,7 @@ import { HaroldGodwinson, WilliamOfNormandy } from '../Leaders';
 import { HaroldsEngland, WilliamsNormandy } from '../Civilizations';
 import { at, boxOf, landmark, line, mapOf } from './ground';
 import { daysPerTurn, yearOfDate } from '@civ-clone/core-scenario';
-import { fallen, holds, story } from '../objectives';
+import { LOST_REASON, fallen, holds, story } from '../objectives';
 import CanEnter from '@civ-clone/core-unit/Rules/CanEnter';
 import Chapter from '../Chapter';
 import Criterion from '@civ-clone/core-rule/Criterion';
@@ -48,6 +48,7 @@ export const crossing: Chapter = {
       firstYear: yearOfDate({ year: 1066, month: 9, day: 25 }),
       yearsPerTurn: daysPerTurn(1, 1066),
       lastYear: yearOfDate({ year: 1066, month: 10, day: 20 }),
+      lastYearReason: LOST_REASON,
     },
     seats: [
       {
@@ -67,7 +68,7 @@ export const crossing: Chapter = {
           ...line(NormanKnight, 17, 15),
           ...line(NormanFoot, 17, 14, 16, 17),
           ...line(NormanFoot, 16, 18),
-          ...line(NormanArcher, 16, 14, 17),
+          ...line(NormanArcher, 16, 17, 17),
           ...line(NormanArcher, 17, 13, 18),
         ],
       },

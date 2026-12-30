@@ -1,8 +1,10 @@
 import Chapter from '../Chapter';
 /** Turns are days, the first 25 September: the wind goes round on the 27th, and Harold is at hand on 13 October. */
-export declare const WIND_TURNS = 3, HAROLD_COMES = 19;
-export declare const HASTINGS: import("@civ-clone/core-scenario").Position, PEVENSEY: import("@civ-clone/core-scenario").Position;
-export declare const WIND_RULE = "norman-conquest-crossing:unit/can-enter/wind";
+export declare const WIND_TURNS = 3,
+  HAROLD_COMES = 19;
+export declare const HASTINGS: import('@civ-clone/core-scenario').Position,
+  PEVENSEY: import('@civ-clone/core-scenario').Position;
+export declare const WIND_RULE = 'norman-conquest-crossing:unit/can-enter/wind';
 /**
  * The crossing. William's fleet lay at Saint-Valery on the Somme while the wind stayed in the west, sailed on 27
  *  September as soon as it turned, and came ashore at Pevensey on the 28th with nobody there to stop it. He moved to

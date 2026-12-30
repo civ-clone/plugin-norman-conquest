@@ -20,7 +20,7 @@ import {
   tilesOf,
 } from './ground';
 import { daysPerTurn, yearOfDate } from '@civ-clone/core-scenario';
-import { fallen, story } from '../objectives';
+import { LOST_REASON, fallen, story } from '../objectives';
 import Chapter from '../Chapter';
 import { Monarchy } from '@civ-clone/civ1-government/Governments';
 import { Road } from '@civ-clone/civ1-world/TileImprovements';
@@ -50,6 +50,7 @@ export const stamfordBridge: Chapter = {
       firstYear: yearOfDate({ year: 1066, month: 9, day: 25, hour: 9 }),
       yearsPerTurn: daysPerTurn(1 / 48, 1066),
       lastYear: yearOfDate({ year: 1066, month: 9, day: 25, hour: 21 }),
+      lastYearReason: LOST_REASON,
     },
     seats: [
       {

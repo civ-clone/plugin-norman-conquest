@@ -3,18 +3,20 @@ import { Position } from '@civ-clone/core-scenario';
 /** Half an hour a turn from nine in the morning: the light goes at about six, on the nineteenth. */
 export declare const DUSK = 19;
 /** The ridge the English stood on, and what of it is lost when hardly anyone is left there. */
-export declare const RIDGE: Position[], RIDGE_AREA: {
+export declare const RIDGE: Position[],
+  RIDGE_AREA: {
     x: number;
     y: number;
     width: number;
     height: number;
-}, RIDGE_LOST = 3;
+  },
+  RIDGE_LOST = 3;
 /** Where the Bretons stood, on the Norman left. */
 export declare const LEFT_WING: {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
+  x: number;
+  y: number;
+  width: number;
+  height: number;
 };
 /**
  * Hastings, 14 October 1066, from the ridge. The English fought on foot, shield to shield, along the top of the hill,

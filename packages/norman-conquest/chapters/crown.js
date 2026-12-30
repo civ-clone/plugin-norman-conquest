@@ -46,9 +46,10 @@ exports.crown = {
         id: 'norman-conquest-crown',
         map: (0, ground_1.mapOf)('crown', maps_1.southEast),
         calendar: {
-            firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 18 }),
+            firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 17 }),
             yearsPerTurn: (0, core_scenario_1.daysPerTurn)(3, 1066),
             lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 12, day: 25 }),
+            lastYearReason: objectives_1.LOST_REASON,
         },
         seats: [
             {

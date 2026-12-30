@@ -18,7 +18,7 @@ import {
   tilesOf,
 } from './ground';
 import { daysPerTurn, yearOfDate } from '@civ-clone/core-scenario';
-import { fallen, holds, story } from '../objectives';
+import { LOST_REASON, fallen, holds, story } from '../objectives';
 import Chapter from '../Chapter';
 import City from '@civ-clone/core-city/City';
 import Effect from '@civ-clone/core-rule/Effect';
@@ -77,9 +77,10 @@ export const crown: Chapter = {
     id: 'norman-conquest-crown',
     map: mapOf('crown', terrain),
     calendar: {
-      firstYear: yearOfDate({ year: 1066, month: 10, day: 18 }),
+      firstYear: yearOfDate({ year: 1066, month: 10, day: 17 }),
       yearsPerTurn: daysPerTurn(3, 1066),
       lastYear: yearOfDate({ year: 1066, month: 12, day: 25 }),
+      lastYearReason: LOST_REASON,
     },
     seats: [
       {
