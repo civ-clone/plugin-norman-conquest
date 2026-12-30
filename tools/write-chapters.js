@@ -72,6 +72,8 @@ chapters.forEach(({ id, scenario }) => {
       '@civ-clone/norman-conquest': `^${shared.version}`,
     },
   });
+  // Imported for its side effects alone.
+  writeFileSync(join(directory, 'index.d.ts'), 'export {};\n');
   writeFileSync(
     join(directory, 'index.js'),
     `// The plugin loader imports this for its side effects, after Civilization's rules. Made by tools/write-chapters.js.
