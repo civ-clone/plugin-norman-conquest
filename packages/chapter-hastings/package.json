@@ -1,0 +1,57 @@
+{
+  "name": "@civ-clone/norman-conquest-hastings",
+  "version": "0.1.0",
+  "description": "The chapter hastings of the Norman Conquest, a campaign for civ-clone: a rule set of its own on Civilization’s rules, which neither New Game nor the Scenarios menu lists. What it is made of is in @civ-clone/norman-conquest.",
+  "main": "index.js",
+  "repository": "git@github.com:civ-clone/plugin-norman-conquest.git",
+  "author": "dom111 <dom111@users.noreply.github.com>",
+  "license": "MIT",
+  "keywords": [
+    "civilization",
+    "civ-clone-plugin"
+  ],
+  "civ-clone": {
+    "set": {
+      "id": "norman-conquest-hastings",
+      "extends": "civ1",
+      "plugins": [
+        "@civ-clone/norman-conquest-hastings"
+      ],
+      "offered": false,
+      "listed": false,
+      "scenario": {
+        "seats": [
+          {
+            "civilization": "HaroldsEngland",
+            "leader": "HaroldGodwinson",
+            "choosable": false
+          },
+          {
+            "civilization": "WilliamsNormandy",
+            "leader": "WilliamOfNormandy",
+            "choosable": true
+          }
+        ],
+        "topologyId": "square"
+      }
+    },
+    "conflicts": [
+      "@civ-clone/city-states",
+      "@civ-clone/civilizations",
+      "@civ-clone/culture",
+      "@civ-clone/deals",
+      "@civ-clone/great-people",
+      "@civ-clone/natural-wonders",
+      "@civ-clone/promotions",
+      "@civ-clone/religion",
+      "@civ-clone/skeleton",
+      "@civ-clone/strategic-resources",
+      "@civ-clone/three-kingdoms",
+      "@civ-clone/upgrades"
+    ]
+  },
+  "peerDependencies": {
+    "@civ-clone/core-game": "^0.1.20",
+    "@civ-clone/norman-conquest": "^0.1.0"
+  }
+}

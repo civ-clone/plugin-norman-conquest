@@ -1,0 +1,113 @@
+"use strict";
+// Made by tools/make-maps.js: change that, and run it.
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.southEast = exports.senlac = exports.channel = exports.stamfordBridge = exports.fulford = void 0;
+exports.fulford = `
+ppggpfprggpfppggpphgggpp
+fpggppprfgfpppggppggghpp
+ppfpggprgfggfgfpggppppgg
+ppppggprggggggppgfppppgg
+ggfppprrggppppppppfgpppp
+ggppprrgggppppppspsssppp
+ppggprggggppggggsssssppp
+ppggprggggppggggsssspppp
+ggggprrrrrrrrrrrrssssppp
+ggggprppggppggggsssssppp
+ggppprggppppggggsssssphp
+ggppprggppppggggsssssphh
+ggffgrrpggppppggsssgsppp
+ggggggrpggppppggsssssppp
+fpffpprgppppggppggppgppp
+ppfgpprgppppggppggppgppp
+ppppfrrpppggppppppppggpp
+pppprrppppggppppppppggpp
+`;
+exports.stamfordBridge = `
+ggggppppggpppprpgggggggfff
+gfggpfppggfppprpggggggfgpf
+ppggfppffpggggrpggppggfgpf
+ppfgppppppggggrpggppggfgfp
+ggpfgfggggpppprpggggggggfg
+ggppggggggppprrpgggggggggg
+ppggppppggggrrggppggghggpp
+ppggppppggggrgggpphhhhggpp
+ppppggggggggrgggpphhhhggpp
+ppppggggggggrgggpphhhhggpp
+ggggppppggpprgppggggphgggg
+ggggppppggpprgppggggppgggg
+ppggppgggggrrpggppppppgggg
+ppggppggggrrppggppppppgggg
+gffffpppggrgggggppppggfggg
+fgggppppggrgggggppppgggggf
+ggpppppppprgggppgggggggffp
+ffpppfppfprgggppgggggggfpp
+`;
+exports.channel = `
+pfffgffgffgggffffgfffffffpffgg
+ffppgfggfpggffgfgfffgffppfgggf
+ggggggfgggffppggppfgfffgffggpp
+ggggggggggggppggppgggggghphgpp
+gghgghphhpppggggppppppggggggpo
+gghghghphpppggggpppsssggggoooo
+ooggggppggggppgggoooppggoooooo
+ooooooppssoooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooogg
+oooooooooooooooooooooooooogggg
+ooooooooooooooooooooooopppgggg
+ooooooooooooooooooopggppppggfg
+ooooooooooooooogggppfgppppfgff
+oooogfpfggggfpgfgfppggppfpggpp
+fpppfgfpppppfpggggggpppfppgfpp
+pfppggpppppfppggggggppppppgfff
+`;
+exports.senlac = `
+fffffgfffgggggggpfffffffff
+pfffffffgfggggggfffffffffp
+gffffpgfffgggggfppfgpfffff
+fffpfpffgfgggggfffgfpffffg
+ffgfppggppgggggggggggfppfg
+fpggppgghhhhhhhhhhggggfpff
+ppfggghhhhhhhhhhhhhhgffgfg
+ppgfgghhhhhhhhhhhhhhgffgfg
+fpfffpggggggppgggggggffffp
+ppfpfpggggggppggggggggpffp
+ggggppppppppggppppggggppgg
+gggssspsspppggppppggggppgg
+ggrrrrrrspppggrrrrrrrrrgpp
+ggggggprrrrrrrrpppgggggffp
+ppggggggppppppggppppggggpp
+fpgfggggppppppggppppgggffp
+ffpfggggppppppggppggggpfpp
+ppppggggpphphhhgphggggfppp
+fpfggggggghggghhhhggggfppf
+fpgggggghhhggghgghggggpppp
+`;
+exports.southEast = `
+ppggfpggpfppffggfgggffppfpggggoo
+ppggpfgghffphgggggggfgpppfggggoo
+ggggpppphghhghhppppppffpgfpooooo
+rrrrrrrpgghhhhppppppppfpggpooooo
+ppggpprgppggppppppggpfppppfooooo
+ppggpprgppggppppppggpppppppooooo
+ggggggrpggggppppppggggpppppooooo
+ggggggrrrrrgppppppggggpppooooooo
+ggppggppggrrpppprrrrrrrroooooooo
+ggppggppggprrrrrrgppppppgooooooo
+ggppppggggggppppppggppggggggggoo
+ggppppggggggppppppggppggggggggoo
+ppppggggppggggggppggggppggggggoo
+ppppggggppgggggghphhhghphhggggoo
+gggghhppgghpppggggppggppppggggoo
+ggghhhphhhpppffgggfffffpppgggooo
+ppggppggppggfffffgpffffgpppooooo
+ppggppggppgggffffffppffgppoooooo
+ppppggggggggppggppggppgooooooooo
+ppppggggooooppggppggoooooooooooo
+oooooooooooooooooooooooooooooooo
+oooooooooooooooooooooooooooooooo
+`;
+//# sourceMappingURL=maps.js.map
