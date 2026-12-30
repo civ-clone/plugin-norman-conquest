@@ -56,6 +56,9 @@ exports.SWITCHED_OFF = [
     'civ1-player:unit/destroyed/defeat-when-no-cities',
     'civ1-player:city/lost/defeat-when-last-city',
     'civ1-game-end:turn/end/conquest',
+    // No deer, no coal and no better ground than the next: nobody works the land here, and it is the armies that are to be
+    //  seen.
+    'civ1-world:world/built/patterned-features',
     // No town grows or starves in a few weeks.
     'civ1-city:city/food-storage/grow',
     'civ1-city:city/food-exhausted/shrink',

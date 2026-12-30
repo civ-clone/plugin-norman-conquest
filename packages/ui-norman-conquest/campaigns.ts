@@ -1,6 +1,6 @@
 /// <reference path="./images.d.ts" />
 import { StoryStyle } from '@civ-clone/ui-client/lib/stories';
-import { colours, picturesOf } from './cloth';
+import { colours, picturesOf, seals } from './cloth';
 import castleAtHastings from './art/stories/castle-at-hastings.jpg';
 import fulford from './art/stories/fulford.jpg';
 import haroldFalls from './art/stories/harold-falls.jpg';
@@ -21,7 +21,7 @@ import yorkYields from './art/stories/york-yields.jpg';
 
 // How the campaign is told, before and after each chapter, whichever game is open: a strip of linen worked in wool, as
 //  the embroidery at Bayeux is, though every picture is drawn afresh by `tools/stories/paint.js` and none is a copy of
-//  a scene of it. The seal is the year.
+//  a scene of it. The seal says who is telling it: H for Harold's side, W for William's.
 const pictures: { [chapter: string]: string } = {
   'fulford/briefing': longshipsOnTheHumber,
   'fulford/won': yorkYields,
@@ -43,14 +43,25 @@ const pictures: { [chapter: string]: string } = {
   'crown/lost': londonBridge,
 };
 
-const style: StoryStyle = {
-  topics: ['campaign/norman-conquest'],
-  colours,
-  seal: { text: '1066', lang: 'en' },
-  pictures: {
-    'campaign/norman-conquest': { src: theComet },
-    ...picturesOf('campaign/norman-conquest/', pictures),
+const styles: StoryStyle[] = [
+  {
+    topics: ['campaign/norman-conquest'],
+    colours,
+    pictures: { 'campaign/norman-conquest': { src: theComet } },
   },
-};
+  ...Object.entries(seals).map(([chapter, text]) => ({
+    topics: [`campaign/norman-conquest/${chapter}`],
+    colours,
+    seal: { text, lang: 'en' },
+    pictures: picturesOf(
+      'campaign/norman-conquest/',
+      Object.fromEntries(
+        Object.entries(pictures).filter(([topic]) =>
+          topic.startsWith(`${chapter}/`)
+        )
+      )
+    ),
+  })),
+];
 
-export default style;
+export default styles;

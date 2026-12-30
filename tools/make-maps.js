@@ -17,6 +17,19 @@ const hash = (x, y, seed) => {
   return ((value ^ (value >>> 16)) >>> 0) / 4294967296;
 };
 
+// How open the ground is at (x, y), 0 to 1, changing slowly from tile to tile: fields come in patches.
+const lie = (x, y, seed) => {
+  const [left, top] = [Math.floor(x / 4), Math.floor(y / 4)],
+    [across, down] = [x / 4 - left, y / 4 - top],
+    mix = (a, b, at) => a + (b - a) * at * at * (3 - 2 * at);
+
+  return mix(
+    mix(hash(left, top, seed), hash(left + 1, top, seed), across),
+    mix(hash(left, top + 1, seed), hash(left + 1, top + 1, seed), across),
+    down
+  );
+};
+
 class Canvas {
   constructor(width, height, seed) {
     this.width = width;
@@ -24,7 +37,7 @@ class Canvas {
     this.seed = seed;
     this.rows = Array.from({ length: height }, (_, y) =>
       Array.from({ length: width }, (_, x) =>
-        hash(x >> 1, y >> 1, seed) < 0.45 ? 'p' : 'g'
+        lie(x, y, seed) < 0.36 ? 'p' : 'g'
       )
     );
   }

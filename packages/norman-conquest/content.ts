@@ -50,6 +50,7 @@ import { Requirement } from '@civ-clone/core-requirement/Requirement';
 import Strength from '@civ-clone/core-unit/Rules/Strength';
 import Unit from '@civ-clone/core-unit/Unit';
 import { fortifiedMultiplier } from '@civ-clone/civ1-unit/Rules/Unit/strength';
+import isHuman from '@civ-clone/civ1-difficulty/isHuman';
 import { buildCost } from '@civ-clone/core-city-build/Rules/BuildCost';
 import { unitTraits } from '@civ-clone/core-unit/Rules/UnitTraits';
 
@@ -89,6 +90,9 @@ export const SHIP_CAPACITY = 3;
 
 /** What a castle multiplies the defence of whoever holds its town by. */
 export const CASTLE_DEFENCE = 2;
+
+/** What the level multiplies the strength of the computer's soldiers by, the easiest first: the third is as it was. */
+export const LEVELS = [0.8, 0.9, 1, 1.08, 1.16];
 
 /** Those who stood in the English line, and those who led. */
 export const SHIELD_WALL = 'ShieldWall';
@@ -269,6 +273,39 @@ export const registerContent = (
             defence.value() * (1 / fortifiedMultiplier - 1),
             'NoDiggingIn'
           )
+      )
+    ),
+    // The level a game is played at says how well the other side fights, whichever side that is.
+    new Strength(
+      `${ID}:unit/strength/level`,
+      new Low(),
+      new Effect(
+        (
+          attacker: Unit,
+          defender: Unit,
+          attack: Attack,
+          defence: Defence
+        ): void => {
+          const level = game.difficulty.get(),
+            at =
+              level === null
+                ? -1
+                : game.availableDifficulties.sorted().indexOf(level),
+            more = (LEVELS[at] ?? 1) - 1,
+            human = (unit: Unit): boolean =>
+              isHuman(unit.player(), game.clients);
+
+          // Between two people, or two computer players, it says nothing.
+          if (more === 0 || human(attacker) === human(defender)) {
+            return;
+          }
+
+          if (human(attacker)) {
+            defence.add(defence.value() * more, 'Level');
+          } else {
+            attack.add(attack.value() * more, 'Level');
+          }
+        }
       )
     ),
     new Strength(

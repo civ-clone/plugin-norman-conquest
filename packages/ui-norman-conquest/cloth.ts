@@ -7,6 +7,16 @@ export const colours: StoryColours = {
   accent: '#8f2f22',
 };
 
+/** Whose side each chapter is told from, by the letter stamped beside its headings. */
+export const seals: { [chapter: string]: string } = {
+  fulford: 'H',
+  'stamford-bridge': 'H',
+  crossing: 'W',
+  senlac: 'H',
+  hastings: 'W',
+  crown: 'W',
+};
+
 /** Pictures by topic, each named after `before`. */
 export const picturesOf = (
   before: string,

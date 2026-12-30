@@ -1,6 +1,6 @@
 /// <reference path="./images.d.ts" />
 import { StoryStyle } from '@civ-clone/ui-client/lib/stories';
-import { colours, picturesOf } from './cloth';
+import { colours, picturesOf, seals } from './cloth';
 import castleAtHastings from './art/stories/castle-at-hastings.jpg';
 import dover from './art/stories/dover.jpg';
 import edwardDies from './art/stories/edward-dies.jpg';
@@ -55,13 +55,24 @@ const pictures: { [step: string]: string } = {
   'crown-crowned': theCoronation,
 };
 
-export const storyStyles: { [group: string]: StoryStyle } = {
-  'norman-conquest': {
-    topics: ['objective/norman-conquest-'],
-    colours,
-    seal: { text: '1066', lang: 'en' },
-    pictures: picturesOf('objective/norman-conquest-', pictures),
-  },
-};
+/** Each chapter's style, by the group its objectives are assigned by. */
+export const storyStyles: { [group: string]: StoryStyle } = Object.fromEntries(
+  Object.entries(seals).map(([chapter, text]) => [
+    `norman-conquest-${chapter}`,
+    {
+      topics: [`objective/norman-conquest-${chapter}-`],
+      colours,
+      seal: { text, lang: 'en' },
+      pictures: picturesOf(
+        'objective/norman-conquest-',
+        Object.fromEntries(
+          Object.entries(pictures).filter(([step]) =>
+            step.startsWith(`${chapter}-`)
+          )
+        )
+      ),
+    },
+  ])
+);
 
 export default storyStyles;

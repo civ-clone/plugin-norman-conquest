@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.registerContent = exports.FEINT = exports.COMBAT = exports.LEADERS = exports.SHIELD_WALL = exports.CASTLE_DEFENCE = exports.SHIP_CAPACITY = exports.COSTS = exports.UNITS = exports.ID = void 0;
+exports.registerContent = exports.FEINT = exports.COMBAT = exports.LEADERS = exports.SHIELD_WALL = exports.LEVELS = exports.CASTLE_DEFENCE = exports.SHIP_CAPACITY = exports.COSTS = exports.UNITS = exports.ID = void 0;
 const Units_1 = require("./Units");
 const Governments_1 = require("@civ-clone/civ1-government/Governments");
 const base_battle_1 = require("@civ-clone/base-battle");
@@ -21,6 +21,7 @@ const Low_1 = __importDefault(require("@civ-clone/core-rule/Priorities/Low"));
 const CityImprovements_1 = require("./CityImprovements");
 const Strength_1 = __importDefault(require("@civ-clone/core-unit/Rules/Strength"));
 const strength_1 = require("@civ-clone/civ1-unit/Rules/Unit/strength");
+const isHuman_1 = __importDefault(require("@civ-clone/civ1-difficulty/isHuman"));
 const BuildCost_1 = require("@civ-clone/core-city-build/Rules/BuildCost");
 const UnitTraits_1 = require("@civ-clone/core-unit/Rules/UnitTraits");
 /** Begins the id of every rule of the campaign's that isn't one chapter's. */
@@ -55,6 +56,8 @@ exports.COSTS = [
 exports.SHIP_CAPACITY = 3;
 /** What a castle multiplies the defence of whoever holds its town by. */
 exports.CASTLE_DEFENCE = 2;
+/** What the level multiplies the strength of the computer's soldiers by, the easiest first: the third is as it was. */
+exports.LEVELS = [0.8, 0.9, 1, 1.08, 1.16];
 /** Those who stood in the English line, and those who led. */
 exports.SHIELD_WALL = 'ShieldWall';
 exports.LEADERS = [
@@ -162,7 +165,24 @@ const registerContent = (game, { builds = [], hitPoints = [] }) => {
     //  stay where it is and no more, so what Civilization gives for it is taken back.
     new Strength_1.default(`${exports.ID}:unit/strength/no-digging-in`, new Low_1.default(), new Criterion_1.default((attacker, defender) => game.unitImprovements
         .getByUnit(defender)
-        .some((improvement) => improvement instanceof Fortified_1.default)), new Effect_1.default((attacker, defender, attack, defence) => defence.add(defence.value() * (1 / strength_1.fortifiedMultiplier - 1), 'NoDiggingIn'))), new Strength_1.default(`${exports.ID}:unit/strength/castle`, new Low_1.default(), new Effect_1.default((attacker, defender, attack, defence) => {
+        .some((improvement) => improvement instanceof Fortified_1.default)), new Effect_1.default((attacker, defender, attack, defence) => defence.add(defence.value() * (1 / strength_1.fortifiedMultiplier - 1), 'NoDiggingIn'))), 
+    // The level a game is played at says how well the other side fights, whichever side that is.
+    new Strength_1.default(`${exports.ID}:unit/strength/level`, new Low_1.default(), new Effect_1.default((attacker, defender, attack, defence) => {
+        var _a;
+        const level = game.difficulty.get(), at = level === null
+            ? -1
+            : game.availableDifficulties.sorted().indexOf(level), more = ((_a = exports.LEVELS[at]) !== null && _a !== void 0 ? _a : 1) - 1, human = (unit) => (0, isHuman_1.default)(unit.player(), game.clients);
+        // Between two people, or two computer players, it says nothing.
+        if (more === 0 || human(attacker) === human(defender)) {
+            return;
+        }
+        if (human(attacker)) {
+            defence.add(defence.value() * more, 'Level');
+        }
+        else {
+            attack.add(attack.value() * more, 'Level');
+        }
+    })), new Strength_1.default(`${exports.ID}:unit/strength/castle`, new Low_1.default(), new Effect_1.default((attacker, defender, attack, defence) => {
         const city = game.cities.getByTile(defender.tile());
         if (city !== null &&
             game.cityImprovements

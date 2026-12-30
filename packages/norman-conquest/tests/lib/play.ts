@@ -138,6 +138,8 @@ const bare = (name: string): string => name.replace(/^@[^/]+\//, ''),
 
 let turn = (): number => 0;
 
+let underWay = false;
+
 const problem = (kind: string, error: unknown): void => {
   problems.push({
     turn: turn(),
@@ -159,7 +161,15 @@ console.error = (...args: unknown[]): void =>
   );
 console.warn = (...args: unknown[]): void =>
   problem('console.warn', args.map(String).join(' '));
-process.on('uncaughtException', (error) => problem('uncaughtException', error));
+process.on('uncaughtException', (error) => {
+  problem('uncaughtException', error);
+
+  // Before a game is under way there is nothing left to go on with, and nobody to say so.
+  if (!underWay) {
+    process.stderr.write(`${error.stack ?? error}\n`);
+    process.exit(1);
+  }
+});
 process.on('unhandledRejection', (error) =>
   problem('unhandledRejection', error)
 );
@@ -459,6 +469,8 @@ engine.on('turn:start', (): void => {
   }
 });
 
+underWay = true;
+
 // A game that stops moving is told as it stands.
 setTimeout((): void => finish({ timedOut: true }), 120000);
 
@@ -470,7 +482,10 @@ if (loadFailures.length > 0) {
     registerClasses(game);
     registerHostClasses();
 
-    const [, , Level] = game.availableDifficulties.sorted();
+    const Level =
+      game.availableDifficulties.sorted()[
+        Number(process.env.NORMAN_CONQUEST_LEVEL ?? 2)
+      ];
 
     game.difficulty.set(Level);
 
