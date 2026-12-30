@@ -50,14 +50,15 @@ exports.COSTS = [
     [Units_1.NormanFoot, 20],
     [Units_1.NormanArcher, 20],
     [Units_1.NormanKnight, 30],
-    [CityImprovements_1.NormanCastle, 40],
+    // Not much of a cost: it is told that they brought theirs with them, cut and shaped, and had it up in a day.
+    [CityImprovements_1.NormanCastle, 20],
 ];
 /** How many a ship of the fleet carries. */
 exports.SHIP_CAPACITY = 3;
 /** What a castle multiplies the defence of whoever holds its town by. */
 exports.CASTLE_DEFENCE = 2;
 /** What the level multiplies the strength of the computer's soldiers by, the easiest first: the third is as it was. */
-exports.LEVELS = [0.8, 0.9, 1, 1.08, 1.16];
+exports.LEVELS = [0.87, 0.94, 1, 1.08, 1.16];
 /** Those who stood in the English line, and those who led. */
 exports.SHIELD_WALL = 'ShieldWall';
 exports.LEADERS = [

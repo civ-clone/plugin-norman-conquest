@@ -12,6 +12,9 @@ both sides, on Civilization's rules. It follows what is known to have happened, 
 | Hastings         | 14 October, from below the hill | William             | Kill Harold before dark                                   |
 | The Crown        | October to Christmas Day        | William             | Round by the coast and Wallingford to Berkhamsted, London |
 
+The difficulty level says how hard the other side fights. On the two easiest, the ridge at Senlac can be held by standing
+still, which is not far from the truth of it.
+
 Nothing carries over from one chapter to the next: each opens as history had it, however the last was won.
 
 ## What is in it

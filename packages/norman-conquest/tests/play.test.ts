@@ -21,7 +21,9 @@ const waiting: (() => void)[] = [],
   play = async (
     args: string[],
     person: string,
-    seed: number
+    seed: number,
+    // The difficulty level, the easiest 0: Prince unless it's said.
+    level = 2
   ): Promise<Seen> => {
     if (running >= AT_ONCE) {
       await new Promise<void>((resolve) => waiting.push(resolve));
@@ -44,6 +46,7 @@ const waiting: (() => void)[] = [],
               ...process.env,
               NORMAN_CONQUEST_PERSON: person,
               NORMAN_CONQUEST_SEED: String(seed),
+              NORMAN_CONQUEST_LEVEL: String(level),
             },
             maxBuffer: 1 << 28,
           },
@@ -100,6 +103,19 @@ describe('norman-conquest: each chapter played', function (): void {
         games[id] = { won: played, idle, saved, loaded };
       })
     );
+  });
+
+  it('is easier or harder by the level: the ridge holds itself on the easiest, and on Prince wants holding', async (): Promise<void> => {
+    const easiest = await play(
+      ['play', 'senlac', join(directory, 'easiest.json')],
+      'idle',
+      1,
+      0
+    );
+
+    expect(easiest.problems).to.deep.equal([]);
+    expect(easiest.last.result?.reason).to.equal(WON_REASON);
+    expect(games.senlac!.idle.last.result?.reason).to.equal(LOST_REASON);
   });
 
   chapters.forEach(({ id, scenario, person, open }): void => {

@@ -27,7 +27,7 @@ import { Road } from '@civ-clone/civ1-world/TileImprovements';
 import { fulford as terrain } from '../maps';
 
 /** How many of the Norse are to fall before the earls may leave the field. */
-export const NORSE_TO_FALL = 7;
+export const NORSE_TO_FALL = 6;
 
 /** York, where the earls are to get back to: the town and the ground at its gates. */
 export const YORK = at(9, 2),

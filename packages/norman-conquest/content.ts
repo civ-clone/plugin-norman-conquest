@@ -82,7 +82,8 @@ export const COSTS: [typeof Unit | typeof CityImprovement, number][] = [
   [NormanFoot, 20],
   [NormanArcher, 20],
   [NormanKnight, 30],
-  [NormanCastle, 40],
+  // Not much of a cost: it is told that they brought theirs with them, cut and shaped, and had it up in a day.
+  [NormanCastle, 20],
 ];
 
 /** How many a ship of the fleet carries. */
@@ -92,7 +93,7 @@ export const SHIP_CAPACITY = 3;
 export const CASTLE_DEFENCE = 2;
 
 /** What the level multiplies the strength of the computer's soldiers by, the easiest first: the third is as it was. */
-export const LEVELS = [0.8, 0.9, 1, 1.08, 1.16];
+export const LEVELS = [0.87, 0.94, 1, 1.08, 1.16];
 
 /** Those who stood in the English line, and those who led. */
 export const SHIELD_WALL = 'ShieldWall';

@@ -12,7 +12,7 @@ const Governments_1 = require("@civ-clone/civ1-government/Governments");
 const TileImprovements_1 = require("@civ-clone/civ1-world/TileImprovements");
 const maps_1 = require("../maps");
 /** How many of the Norse are to fall before the earls may leave the field. */
-exports.NORSE_TO_FALL = 7;
+exports.NORSE_TO_FALL = 6;
 /** York, where the earls are to get back to: the town and the ground at its gates. */
 exports.YORK = (0, ground_1.at)(9, 2), exports.YORK_AREA = { x: 8, y: 1, width: 3, height: 3 };
 /**

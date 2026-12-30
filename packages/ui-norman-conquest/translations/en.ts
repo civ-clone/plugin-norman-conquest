@@ -228,7 +228,7 @@ i18next.addResources('en', 'default', {
   'Objectives.norman-conquest-fulford-make-them-pay.title':
     'Make them pay for the road',
   'Objectives.norman-conquest-fulford-make-them-pay.story':
-    'The Norse are coming up the road from Riccall, where they have left their ships, and not all of them are here yet. The beck in front of you is the best place to meet them.\n\nBeat seven of the Norse, and keep both earls alive.',
+    'The Norse are coming up the road from Riccall, where they have left their ships, and not all of them are here yet. The beck in front of you is the best place to meet them.\n\nBeat six of the Norse, and keep both earls alive.',
   'Objectives.norman-conquest-fulford-make-them-pay.completed':
     'The Norse have paid dearly.\n\nThe English did well at first, and drove one end of the Norse line back into the marsh.',
 

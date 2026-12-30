@@ -29,6 +29,7 @@ import { NormanCastle } from '../../CityImprovements';
 import { Gold } from '@civ-clone/civ1-treasury/Yields';
 import Player from '@civ-clone/core-player/Player';
 import Unit from '@civ-clone/core-unit/Unit';
+import { BRIDGE } from '../../chapters/stamfordBridge';
 import { YORK } from '../../chapters/fulford';
 import { at } from '../../chapters/ground';
 import { playerObjectivesOf } from '@civ-clone/core-objective';
@@ -68,7 +69,11 @@ const PLAYS: { [chapter: string]: Plays } = {
       ? hold(0.5)
       : unit instanceof KingHarold && apart(unit.tile(), foe.tile()) < 3
       ? hold(0.9)
-      : go(foe.tile(), 0.5);
+      : // One man, and no other way over: somebody has to try him.
+        go(
+          foe.tile(),
+          foe.tile().x() === BRIDGE.x && foe.tile().y() === BRIDGE.y ? 0.1 : 0.5
+        );
   },
   crossing: (unit, field) => {
     const here = unit.tile();

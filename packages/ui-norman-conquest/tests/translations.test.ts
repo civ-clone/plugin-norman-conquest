@@ -119,8 +119,8 @@ describe('ui-norman-conquest translations', (): void => {
     const asked = (id: string): string =>
       paragraphs(bundle().Objectives[`norman-conquest-${id}`].story)[1]!;
 
-    expect(NORSE_TO_FALL).to.equal(7);
-    expect(asked('fulford-make-them-pay')).to.include('seven');
+    expect(NORSE_TO_FALL).to.equal(6);
+    expect(asked('fulford-make-them-pay')).to.include('six');
     expect(NORSE_TO_SPARE).to.equal(3);
     expect(asked('stamford-bridge-orres-storm')).to.include('three');
     expect(asked('stamford-bridge-take-the-bridge')).to.include('three units');

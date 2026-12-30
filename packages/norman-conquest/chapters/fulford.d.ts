@@ -1,6 +1,6 @@
 import Chapter from '../Chapter';
 /** How many of the Norse are to fall before the earls may leave the field. */
-export declare const NORSE_TO_FALL = 7;
+export declare const NORSE_TO_FALL = 6;
 /** York, where the earls are to get back to: the town and the ground at its gates. */
 export declare const YORK: import('@civ-clone/core-scenario').Position,
   YORK_AREA: {
