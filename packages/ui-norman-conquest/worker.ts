@@ -18,9 +18,11 @@ export const ARRIVALS: string[] = [
 // The campaign's worker part, in a game that is one of its chapters:
 //  - a player's own objectives are sent to them again whenever they change, which can be in anyone's turn;
 //  - everyone is told who has come onto the field, whichever side they are, as a battlefield lies open to both;
+//  - nobody is told of each man they lose: that is what a battle is, and the field is there to be seen;
 //  - whoever rode off is told that a man has broken ranks to follow, and whoever he was one of is told too.
 contribute('@civ-clone/ui-norman-conquest', {
   playerKeys: ['objectives'],
+  untold: ['Unit.defeated', 'Unit.defeated.unmet'],
   notifications: [
     [
       ARRIVED_EVENT,
