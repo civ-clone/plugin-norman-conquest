@@ -184,13 +184,13 @@ i18next.addResources('en', 'default', {
 
   'Campaign.norman-conquest.chapters.crossing.title': 'The Crossing',
   'Campaign.norman-conquest.chapters.crossing.when':
-    '25 September to 13 October 1066',
+    '27 September to 13 October 1066',
   'Campaign.norman-conquest.chapters.crossing.briefing':
-    'Now the other side of the story.\n\nWilliam of Normandy says that King Edward, his kinsman, promised him the crown. He says that Harold, who had been in his hands a year or two before, swore on holy relics to help him to it. Norman writers make much of the oath. The Anglo-Saxon Chronicle, written in England at the time, does not mention it.\n\nHe has spent the year building ships and gathering men, from Brittany, Flanders and France as well as Normandy. Storms drove the fleet along the coast to Saint-Valery, and there it has lain while the wind blew the wrong way. The relics of the saint have been carried out, and everyone has prayed for a south wind.\n\nYou are William. When the wind turns, get your army over the Channel, take Pevensey and Hastings, build a castle, and be there when Harold comes.',
+    'Now the other side of the story.\n\nWilliam of Normandy says that King Edward, his kinsman, promised him the crown. He says that Harold, who had been in his hands a year or two before, swore on holy relics to help him to it. Norman writers make much of the oath. The Anglo-Saxon Chronicle, written in England at the time, does not mention it.\n\nHe has spent the year building ships and gathering men, from Brittany, Flanders and France as well as Normandy. Storms drove the fleet along the coast to Saint-Valery, and there it has lain while the wind blew the wrong way. The relics of the saint have been carried out, and everyone has prayed for a south wind. Today, 27 September, it has come.\n\nYou are William. Get your army over the Channel, take Pevensey and Hastings, build a castle, and be there when Harold comes.',
   'Campaign.norman-conquest.chapters.crossing.won':
     'The Normans are ashore, and there is a castle at Hastings.\n\nNobody met them on the beach. For two weeks they stayed close to their ships and lived off the country, burning and taking what they needed. It was Harold’s own country, and that may have been why.\n\nHarold heard that they had landed soon after his victory in the north. He came south as fast as he had gone, stopped about a week in London, and would not wait for more men. On the evening of 13 October he reached the edge of the Weald, and an old apple tree on a hill.',
   'Campaign.norman-conquest.chapters.crossing.lost':
-    'The invasion has failed. William is dead, or has no hold on the coast that will last until Harold comes.\n\nIn 1066 he crossed in a night, with nobody waiting for him. Load the ships before the wind turns, go back for those left behind, and put a castle in Hastings as soon as it is yours. William’s gold will hurry it.',
+    'The invasion has failed. William is dead, or has no hold on the coast that will last until Harold comes.\n\nIn 1066 he crossed in a night, with nobody waiting for him. Fill the ships before they sail, go back for those left behind, and put a castle in Hastings as soon as it is yours. William’s gold will hurry it.',
 
   'Campaign.norman-conquest.chapters.senlac.title': 'The Shield Wall',
   'Campaign.norman-conquest.chapters.senlac.when':
@@ -269,7 +269,7 @@ i18next.addResources('en', 'default', {
 
   'Objectives.norman-conquest-crossing-cross.title': 'Cross the Channel',
   'Objectives.norman-conquest-crossing-cross.story':
-    'The wind has been in the wrong quarter for weeks. It will turn on 27 September, and no ship can leave before then.\n\nPut your men aboard, and land five units on the coast of Sussex, between Pevensey and Hastings.',
+    'The wind was in the wrong quarter for weeks. Now it blows from the south, and the fleet can sail.\n\nPut your men aboard the ships, cross to the other side, and land five units on the coast of Sussex, between Pevensey and Hastings.',
   'Objectives.norman-conquest-crossing-cross.completed':
     'The Normans have landed.\n\nThey crossed in the night of 27 September and came ashore at Pevensey in the morning. No army and no fleet was there to stop them.',
 

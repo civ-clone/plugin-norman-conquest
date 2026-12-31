@@ -12,7 +12,7 @@ import {
 import Action from '@civ-clone/core-unit/Action';
 import Chapter from '../../Chapter';
 import Embark from '@civ-clone/base-unit-action-embark/Embark';
-import { HASTINGS, PEVENSEY, WIND_TURNS } from '../../chapters/crossing';
+import { HASTINGS, PEVENSEY } from '../../chapters/crossing';
 import {
   BERKHAMSTED,
   CANTERBURY,
@@ -79,7 +79,7 @@ const PLAYS: { [chapter: string]: Plays } = {
     const here = unit.tile();
 
     if (unit instanceof NormanShip) {
-      return field.turn() < WIND_TURNS ? hold(1) : go(field.tile(at(12, 7)), 1);
+      return go(field.tile(at(12, 7)), 1);
     }
 
     if (here.y() > 9) {

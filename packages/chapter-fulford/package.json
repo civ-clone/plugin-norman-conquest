@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/norman-conquest-fulford",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The chapter fulford of the Norman Conquest, a campaign for civ-clone: a rule set of its own on Civilization’s rules, which neither New Game nor the Scenarios menu lists. What it is made of is in @civ-clone/norman-conquest.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-norman-conquest.git",
@@ -52,6 +52,6 @@
   },
   "peerDependencies": {
     "@civ-clone/core-game": "^0.1.20",
-    "@civ-clone/norman-conquest": "^0.1.0"
+    "@civ-clone/norman-conquest": "^0.1.1"
   }
 }

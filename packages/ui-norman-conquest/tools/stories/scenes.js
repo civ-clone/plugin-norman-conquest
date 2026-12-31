@@ -279,13 +279,13 @@ const SCENES = {
     i.person(1214, 434, 1.96, -1, { ...WILLIAM_AT_COURT, wear: 'tunic', hose: W.RED, hand: [29, -76], ...POINT(6), hand2: [14, -56], sword: true });
   }),
 
-  // Slack sails off St Valery, and prayers for a south wind.
-  'waiting-for-wind': scene(22, ['fish', 'bird'], (i) => {
+  // The south wind fills the sails off St Valery, and the duke gives thanks to the saint.
+  'the-wind-turns': scene(22, ['fish', 'bird'], (i) => {
     i.water(0, 760, 324, 462, { wash: 0.55, swell: 2 });
     i.ground([[690, 462, 1], [704, 380], [722, 324], [780, 290], [920, 268], [1100, 262], [1280, 270]], { wash: 0.5, foot: 440 });
     i.church(1120, 268, 1.2);
     i.tree(1234, 274, 150, { dir: -1 });
-    [[108, 384, 1.42, [W.RED, W.WHITE]], [344, 366, 1.3, [W.BLUE, W.OCHRE]], [574, 384, 1.42, [W.OCHRE, W.GREEN]]].forEach(([x, y, s, sail], n) => i.ship(x, y, s, 1, { sail, slack: true, vane: false, strakes: pick([[W.RED, W.OCHRE, W.NAVY], [W.GREEN, W.BUFF, W.RED], [W.OCHRE, W.RED, W.BLUE]], n), crew: n === 1 ? [{ at: 44, col: W.RED, shaved: true, face: -22, hand: [12, -62], hand2: [10, -56] }] : [{ at: -44, col: W.SAGE, shaved: true, sad: true, hand: [14, -60], hand2: [12, -56] }] }));
+    [[108, 384, 1.42, [W.RED, W.WHITE]], [344, 366, 1.3, [W.BLUE, W.OCHRE]], [574, 384, 1.42, [W.OCHRE, W.GREEN]]].forEach(([x, y, s, sail], n) => i.ship(x, y, s, 1, { sail, strakes: pick([[W.RED, W.OCHRE, W.NAVY], [W.GREEN, W.BUFF, W.RED], [W.OCHRE, W.RED, W.BLUE]], n), crew: n === 1 ? [{ at: 44, col: W.RED, shaved: true, face: -22, hand: [12, -62], hand2: [10, -56] }] : [{ at: -44, col: W.SAGE, shaved: true, hand: [14, -60], hand2: [12, -56] }] }));
     i.water(0, 706, 384, 462, { wash: 0.7, swell: 2 });
     i.ground([[530, 462, 1], [610, 438], [690, 402], [740, 408], [820, 428], [960, 432], [1280, 428]], { col: W.OCHRE, wash: 0.6, line: W.BROWN });
     // the mooring post and its rope
