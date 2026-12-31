@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.crown = exports.submit = exports.SUBMISSION_RULE = exports.LONDON_BRIDGE = exports.LONDON = exports.BERKHAMSTED = exports.WALLINGFORD = exports.WINCHESTER = exports.CANTERBURY = exports.DOVER = exports.ROMNEY = exports.HASTINGS = void 0;
+exports.crown = exports.submit = exports.SUBMISSION_RULE = exports.BERKHAMSTED_AREA = exports.LONDON_BRIDGE = exports.LONDON = exports.BERKHAMSTED = exports.WALLINGFORD = exports.WINCHESTER = exports.CANTERBURY = exports.DOVER = exports.ROMNEY = exports.HASTINGS = void 0;
 const Units_1 = require("../Units");
 const Leaders_1 = require("../Leaders");
 const Civilizations_1 = require("../Civilizations");
@@ -18,6 +18,13 @@ const TileImprovements_1 = require("@civ-clone/civ1-world/TileImprovements");
 const Field_1 = require("../Field");
 const maps_1 = require("../maps");
 exports.HASTINGS = (0, ground_1.at)(21, 18), exports.ROMNEY = (0, ground_1.at)(25, 16), exports.DOVER = (0, ground_1.at)(28, 15), exports.CANTERBURY = (0, ground_1.at)(26, 12), exports.WINCHESTER = (0, ground_1.at)(5, 15), exports.WALLINGFORD = (0, ground_1.at)(8, 7), exports.BERKHAMSTED = (0, ground_1.at)(13, 4), exports.LONDON = (0, ground_1.at)(18, 7), exports.LONDON_BRIDGE = (0, ground_1.at)(18, 8);
+/** What counts as being at Berkhamsted, which is no town to take: wide enough for its name to be read on the map. */
+exports.BERKHAMSTED_AREA = {
+    x: exports.BERKHAMSTED.x - 2,
+    y: exports.BERKHAMSTED.y - 1,
+    width: 5,
+    height: 3,
+};
 exports.SUBMISSION_RULE = 'norman-conquest-crown:objective/submission';
 /** The towns of England that hold out give up, and those in arms go home. */
 const submit = (game) => {
@@ -144,12 +151,7 @@ exports.crown = {
             requires: ['dover', 'canterbury', 'winchester', 'wallingford'],
             condition: {
                 type: 'units-in-area',
-                area: {
-                    x: exports.BERKHAMSTED.x - 1,
-                    y: exports.BERKHAMSTED.y - 1,
-                    width: 3,
-                    height: 3,
-                },
+                area: exports.BERKHAMSTED_AREA,
                 unit: Units_1.DukeWilliam.name,
             },
         },
@@ -197,8 +199,7 @@ exports.crown = {
         (0, ground_1.landmark)('crown', 'thames', 'river', (0, ground_1.tilesOf)(maps_1.southEast, 'r')),
         (0, ground_1.landmark)('crown', 'weald', 'forest', (0, ground_1.boxOf)(12, 15, 22, 17)),
         (0, ground_1.landmark)('crown', 'chilterns', 'hill', (0, ground_1.boxOf)(8, 1, 14, 2)),
-        // No town to take, only somewhere to go: the tiles that count as being there.
-        (0, ground_1.landmark)('crown', 'berkhamsted', 'town', (0, ground_1.boxOf)(12, 3, 14, 5)),
+        (0, ground_1.landmark)('crown', 'berkhamsted', 'town', (0, ground_1.boxOf)(exports.BERKHAMSTED_AREA.x, exports.BERKHAMSTED_AREA.y, exports.BERKHAMSTED_AREA.x + exports.BERKHAMSTED_AREA.width - 1, exports.BERKHAMSTED_AREA.y + exports.BERKHAMSTED_AREA.height - 1)),
     ],
 };
 exports.default = exports.crown;

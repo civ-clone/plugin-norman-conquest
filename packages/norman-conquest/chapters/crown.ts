@@ -41,6 +41,14 @@ export const HASTINGS = at(21, 18),
   LONDON = at(18, 7),
   LONDON_BRIDGE = at(18, 8);
 
+/** What counts as being at Berkhamsted, which is no town to take: wide enough for its name to be read on the map. */
+export const BERKHAMSTED_AREA = {
+  x: BERKHAMSTED.x - 2,
+  y: BERKHAMSTED.y - 1,
+  width: 5,
+  height: 3,
+};
+
 export const SUBMISSION_RULE = 'norman-conquest-crown:objective/submission';
 
 /** The towns of England that hold out give up, and those in arms go home. */
@@ -186,12 +194,7 @@ export const crown: Chapter = {
       requires: ['dover', 'canterbury', 'winchester', 'wallingford'],
       condition: {
         type: 'units-in-area',
-        area: {
-          x: BERKHAMSTED.x - 1,
-          y: BERKHAMSTED.y - 1,
-          width: 3,
-          height: 3,
-        },
+        area: BERKHAMSTED_AREA,
         unit: DukeWilliam.name,
       },
     },
@@ -248,8 +251,17 @@ export const crown: Chapter = {
     landmark('crown', 'thames', 'river', tilesOf(terrain, 'r')),
     landmark('crown', 'weald', 'forest', boxOf(12, 15, 22, 17)),
     landmark('crown', 'chilterns', 'hill', boxOf(8, 1, 14, 2)),
-    // No town to take, only somewhere to go: the tiles that count as being there.
-    landmark('crown', 'berkhamsted', 'town', boxOf(12, 3, 14, 5)),
+    landmark(
+      'crown',
+      'berkhamsted',
+      'town',
+      boxOf(
+        BERKHAMSTED_AREA.x,
+        BERKHAMSTED_AREA.y,
+        BERKHAMSTED_AREA.x + BERKHAMSTED_AREA.width - 1,
+        BERKHAMSTED_AREA.y + BERKHAMSTED_AREA.height - 1
+      )
+    ),
   ],
 };
 

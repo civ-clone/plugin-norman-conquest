@@ -9,6 +9,13 @@ export declare const HASTINGS: import('@civ-clone/core-scenario').Position,
   BERKHAMSTED: import('@civ-clone/core-scenario').Position,
   LONDON: import('@civ-clone/core-scenario').Position,
   LONDON_BRIDGE: import('@civ-clone/core-scenario').Position;
+/** What counts as being at Berkhamsted, which is no town to take: wide enough for its name to be read on the map. */
+export declare const BERKHAMSTED_AREA: {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
 export declare const SUBMISSION_RULE =
   'norman-conquest-crown:objective/submission';
 /** The towns of England that hold out give up, and those in arms go home. */
