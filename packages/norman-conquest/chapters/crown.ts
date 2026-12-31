@@ -247,7 +247,9 @@ export const crown: Chapter = {
   landmarks: [
     landmark('crown', 'thames', 'river', tilesOf(terrain, 'r')),
     landmark('crown', 'weald', 'forest', boxOf(12, 15, 22, 17)),
-    landmark('crown', 'chilterns', 'hill', boxOf(8, 1, 14, 3)),
+    landmark('crown', 'chilterns', 'hill', boxOf(8, 1, 14, 2)),
+    // No town to take, only somewhere to go: the tiles that count as being there.
+    landmark('crown', 'berkhamsted', 'town', boxOf(12, 3, 14, 5)),
   ],
 };
 

@@ -196,7 +196,9 @@ exports.crown = {
     landmarks: [
         (0, ground_1.landmark)('crown', 'thames', 'river', (0, ground_1.tilesOf)(maps_1.southEast, 'r')),
         (0, ground_1.landmark)('crown', 'weald', 'forest', (0, ground_1.boxOf)(12, 15, 22, 17)),
-        (0, ground_1.landmark)('crown', 'chilterns', 'hill', (0, ground_1.boxOf)(8, 1, 14, 3)),
+        (0, ground_1.landmark)('crown', 'chilterns', 'hill', (0, ground_1.boxOf)(8, 1, 14, 2)),
+        // No town to take, only somewhere to go: the tiles that count as being there.
+        (0, ground_1.landmark)('crown', 'berkhamsted', 'town', (0, ground_1.boxOf)(12, 3, 14, 5)),
     ],
 };
 exports.default = exports.crown;

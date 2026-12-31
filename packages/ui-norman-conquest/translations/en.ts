@@ -398,4 +398,5 @@ i18next.addResources('en', 'default', {
   'Landmarks.norman-conquest-crown-thames.name': 'River Thames',
   'Landmarks.norman-conquest-crown-weald.name': 'Weald',
   'Landmarks.norman-conquest-crown-chilterns.name': 'Chiltern Hills',
+  'Landmarks.norman-conquest-crown-berkhamsted.name': 'Berkhamsted',
 });
