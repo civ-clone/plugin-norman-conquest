@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/norman-conquest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The shared part of the Norman Conquest, a campaign for civ-clone in six chapters: the people, soldiers and ground of 1066, what decides each battle, and how the computer’s armies fight. Each chapter is a package of its own that opens this one’s description of it.",
   "main": "index.js",
   "repository": "git@github.com:civ-clone/plugin-norman-conquest.git",

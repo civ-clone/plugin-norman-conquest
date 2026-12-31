@@ -1,6 +1,6 @@
 {
   "name": "@civ-clone/ui-norman-conquest",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "What civ-clone’s renderer shows of the Norman Conquest campaign: its words, told before and after each chapter and as each is played, its pictures in the manner of the Bayeux Tapestry, the names and pictures of its soldiers, and what they are drawn as on the 3D map.",
   "repository": "git@github.com:civ-clone/plugin-norman-conquest.git",
   "author": "dom111 <dom111@users.noreply.github.com>",
