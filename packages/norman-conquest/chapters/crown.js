@@ -42,6 +42,8 @@ exports.submit = submit;
 exports.crown = {
     id: 'crown',
     person: Civilizations_1.WilliamsNormandy,
+    // The towns he is to take, and the roads to them, were no secret.
+    open: true,
     scenario: {
         id: 'norman-conquest-crown',
         map: (0, ground_1.mapOf)('crown', maps_1.southEast),

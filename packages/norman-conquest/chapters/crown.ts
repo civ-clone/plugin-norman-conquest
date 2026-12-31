@@ -73,6 +73,8 @@ export const submit = (game: Game): void => {
 export const crown: Chapter = {
   id: 'crown',
   person: WilliamsNormandy,
+  // The towns he is to take, and the roads to them, were no secret.
+  open: true,
   scenario: {
     id: 'norman-conquest-crown',
     map: mapOf('crown', terrain),
