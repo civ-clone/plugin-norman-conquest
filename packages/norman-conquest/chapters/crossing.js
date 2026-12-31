@@ -1,31 +1,25 @@
 "use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.crossing = exports.WIND_RULE = exports.PEVENSEY = exports.HASTINGS = exports.HAROLD_COMES = exports.WIND_TURNS = void 0;
+exports.crossing = exports.PEVENSEY = exports.HASTINGS = exports.HAROLD_COMES = void 0;
 const Units_1 = require("../Units");
 const Leaders_1 = require("../Leaders");
 const Civilizations_1 = require("../Civilizations");
 const ground_1 = require("./ground");
 const core_scenario_1 = require("@civ-clone/core-scenario");
 const objectives_1 = require("../objectives");
-const CanEnter_1 = __importDefault(require("@civ-clone/core-unit/Rules/CanEnter"));
-const Criterion_1 = __importDefault(require("@civ-clone/core-rule/Criterion"));
-const Effect_1 = __importDefault(require("@civ-clone/core-rule/Effect"));
 const Governments_1 = require("@civ-clone/civ1-government/Governments");
 const CityImprovements_1 = require("../CityImprovements");
 const maps_1 = require("../maps");
-/** Turns are days, the first 25 September: the wind goes round on the 27th, and Harold is at hand on 13 October. */
-exports.WIND_TURNS = 3, exports.HAROLD_COMES = 19;
+/** Turns are days, the first 27 September, when the wind went round: Harold is at hand on 13 October. */
+exports.HAROLD_COMES = 17;
 exports.HASTINGS = (0, ground_1.at)(13, 6), exports.PEVENSEY = (0, ground_1.at)(8, 6);
-exports.WIND_RULE = 'norman-conquest-crossing:unit/can-enter/wind';
 /**
  * The crossing. William's fleet lay at Saint-Valery on the Somme while the wind stayed in the west, sailed on 27
  *  September as soon as it turned, and came ashore at Pevensey on the 28th with nobody there to stop it. He moved to
  *  Hastings, built a castle and lived off the country, which was Harold's own, until Harold came. That anybody marched
  *  on him before then is the game's, Harold's first riders among them: no source tells of more than raiding, and Harold
- *  was still in London on the 9th, when they come.
+ *  was still in London on the 9th, when they come. It opens on the day of the south wind: ships held in port for a turn
+ *  or two, with nothing to say why, only look broken.
  */
 exports.crossing = {
     id: 'crossing',
@@ -35,7 +29,7 @@ exports.crossing = {
         id: 'norman-conquest-crossing',
         map: (0, ground_1.mapOf)('crossing', maps_1.channel),
         calendar: {
-            firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 9, day: 25 }),
+            firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 9, day: 27 }),
             yearsPerTurn: (0, core_scenario_1.daysPerTurn)(1, 1066),
             lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 20 }),
             lastYearReason: objectives_1.LOST_REASON,
@@ -87,19 +81,19 @@ exports.crossing = {
             {
                 id: 'men-of-sussex',
                 civilization: Civilizations_1.HaroldsEngland,
-                turn: 8,
+                turn: 6,
                 units: [...(0, ground_1.line)(Units_1.Fyrdman, 2, 9, 11, 13), ...(0, ground_1.line)(Units_1.Huscarl, 2, 10)],
             },
             {
                 id: 'men-of-kent',
                 civilization: Civilizations_1.HaroldsEngland,
-                turn: 12,
+                turn: 10,
                 units: [...(0, ground_1.line)(Units_1.Fyrdman, 2, 17, 19), ...(0, ground_1.line)(Units_1.Huscarl, 2, 18)],
             },
             {
                 id: 'harolds-riders',
                 civilization: Civilizations_1.HaroldsEngland,
-                turn: 15,
+                turn: 13,
                 units: [
                     ...(0, ground_1.line)(Units_1.Huscarl, 2, 12, 13, 14),
                     ...(0, ground_1.line)(Units_1.Fyrdman, 2, 11, 13, 15),
@@ -144,10 +138,6 @@ exports.crossing = {
             wins: true,
         },
     ]),
-    // The wind is in the west, and no ship can leave the Somme against it.
-    rules: (game) => [
-        new CanEnter_1.default(exports.WIND_RULE, new Criterion_1.default((unit) => unit instanceof Units_1.NormanShip), new Criterion_1.default(() => game.turn.value() < exports.WIND_TURNS), new Effect_1.default(() => false)),
-    ],
     order: (unit, field) => {
         const foe = field.nearest(field.foes()), town = [(0, ground_1.at)(27, 4), (0, ground_1.at)(21, 4), exports.PEVENSEY, exports.HASTINGS].some(({ x, y }) => unit.tile().x() === x && unit.tile().y() === y);
         // A town's own men stay in it, and nobody wades the Channel to look for William.

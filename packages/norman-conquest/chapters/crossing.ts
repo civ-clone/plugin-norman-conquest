@@ -19,31 +19,25 @@ import {
   holds,
   story,
 } from '../objectives';
-import CanEnter from '@civ-clone/core-unit/Rules/CanEnter';
 import Chapter from '../Chapter';
-import Criterion from '@civ-clone/core-rule/Criterion';
-import Effect from '@civ-clone/core-rule/Effect';
-import Game from '@civ-clone/core-game/Game';
 import { Monarchy } from '@civ-clone/civ1-government/Governments';
 import { NormanCastle } from '../CityImprovements';
 import Unit from '@civ-clone/core-unit/Unit';
 import { channel as terrain } from '../maps';
 
-/** Turns are days, the first 25 September: the wind goes round on the 27th, and Harold is at hand on 13 October. */
-export const WIND_TURNS = 3,
-  HAROLD_COMES = 19;
+/** Turns are days, the first 27 September, when the wind went round: Harold is at hand on 13 October. */
+export const HAROLD_COMES = 17;
 
 export const HASTINGS = at(13, 6),
   PEVENSEY = at(8, 6);
-
-export const WIND_RULE = 'norman-conquest-crossing:unit/can-enter/wind';
 
 /**
  * The crossing. William's fleet lay at Saint-Valery on the Somme while the wind stayed in the west, sailed on 27
  *  September as soon as it turned, and came ashore at Pevensey on the 28th with nobody there to stop it. He moved to
  *  Hastings, built a castle and lived off the country, which was Harold's own, until Harold came. That anybody marched
  *  on him before then is the game's, Harold's first riders among them: no source tells of more than raiding, and Harold
- *  was still in London on the 9th, when they come.
+ *  was still in London on the 9th, when they come. It opens on the day of the south wind: ships held in port for a turn
+ *  or two, with nothing to say why, only look broken.
  */
 export const crossing: Chapter = {
   id: 'crossing',
@@ -53,7 +47,7 @@ export const crossing: Chapter = {
     id: 'norman-conquest-crossing',
     map: mapOf('crossing', terrain),
     calendar: {
-      firstYear: yearOfDate({ year: 1066, month: 9, day: 25 }),
+      firstYear: yearOfDate({ year: 1066, month: 9, day: 27 }),
       yearsPerTurn: daysPerTurn(1, 1066),
       lastYear: yearOfDate({ year: 1066, month: 10, day: 20 }),
       lastYearReason: LOST_REASON,
@@ -105,19 +99,19 @@ export const crossing: Chapter = {
       {
         id: 'men-of-sussex',
         civilization: HaroldsEngland,
-        turn: 8,
+        turn: 6,
         units: [...line(Fyrdman, 2, 9, 11, 13), ...line(Huscarl, 2, 10)],
       },
       {
         id: 'men-of-kent',
         civilization: HaroldsEngland,
-        turn: 12,
+        turn: 10,
         units: [...line(Fyrdman, 2, 17, 19), ...line(Huscarl, 2, 18)],
       },
       {
         id: 'harolds-riders',
         civilization: HaroldsEngland,
-        turn: 15,
+        turn: 13,
         units: [
           ...line(Huscarl, 2, 12, 13, 14),
           ...line(Fyrdman, 2, 11, 13, 15),
@@ -162,15 +156,6 @@ export const crossing: Chapter = {
       wins: true,
     },
   ]),
-  // The wind is in the west, and no ship can leave the Somme against it.
-  rules: (game: Game) => [
-    new CanEnter(
-      WIND_RULE,
-      new Criterion((unit: Unit): boolean => unit instanceof NormanShip),
-      new Criterion((): boolean => game.turn.value() < WIND_TURNS),
-      new Effect((): boolean => false)
-    ),
-  ],
   order: (unit, field) => {
     const foe = field.nearest(field.foes()),
       town = [at(27, 4), at(21, 4), PEVENSEY, HASTINGS].some(

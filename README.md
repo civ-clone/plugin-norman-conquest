@@ -7,7 +7,7 @@ both sides, on Civilization's rules. It follows what is known to have happened, 
 | ---------------- | ------------------------------- | ------------------- | --------------------------------------------------------- |
 | The Road to York | 20 September, Fulford           | Morcar, for England | Make the Norse pay for the road, and get both earls away  |
 | Stamford Bridge  | 25 September                    | Harold              | Over the bridge, and leave no army to come back           |
-| The Crossing     | 25 September to 13 October      | William             | Land, build a castle at Hastings, be there on the 13th    |
+| The Crossing     | 27 September to 13 October      | William             | Land, build a castle at Hastings, be there on the 13th    |
 | The Shield Wall  | 14 October, from the hill       | Harold              | Hold the ridge until dark, which is what did not happen   |
 | Hastings         | 14 October, from below the hill | William             | Kill Harold before dark                                   |
 | The Crown        | October to Christmas Day        | William             | Round by the coast and Wallingford to Berkhamsted, London |

@@ -148,9 +148,9 @@ describe('norman-conquest: the chapters', (): void => {
       [
         ['senlac', 7, { month: 10, day: 14, hour: 12 }],
         ['senlac', 13, { month: 10, day: 14, hour: 15 }],
-        // The wind turns, and Harold comes.
-        ['crossing', 3, { month: 9, day: 27 }],
-        ['crossing', 19, { month: 10, day: 13 }],
+        // The wind has turned, and Harold comes.
+        ['crossing', 1, { month: 9, day: 27 }],
+        ['crossing', 17, { month: 10, day: 13 }],
         // Christmas Day, on the last turn there is.
         ['crown', 26, { month: 12, day: 25 }],
       ] as const
