@@ -2,8 +2,9 @@ import * as Units from '../Units';
 import { chapters } from '../chapters';
 import { execFileSync } from 'child_process';
 import { expect } from 'chai';
-import { readFileSync, readdirSync } from 'fs';
+import { mkdtempSync, readFileSync, readdirSync } from 'fs';
 import { join, resolve } from 'path';
+import { tmpdir } from 'os';
 import { yearOfDate } from '@civ-clone/core-scenario';
 
 const root = resolve(__dirname, '..', '..', '..'),
@@ -76,23 +77,26 @@ describe('norman-conquest: the chapters', (): void => {
   });
 
   it('are on the maps tools/make-maps.js draws', (): void => {
-    const before = readFileSync(
-      join(root, 'packages/norman-conquest/maps.ts'),
-      'utf8'
+    const drawn = join(
+      mkdtempSync(join(tmpdir(), 'norman-conquest-maps-')),
+      'maps.ts'
     );
 
-    execFileSync(process.execPath, [join(root, 'tools', 'make-maps.js')]);
+    execFileSync(process.execPath, [
+      join(root, 'tools', 'make-maps.js'),
+      drawn,
+    ]);
     execFileSync(process.execPath, [
       join(root, 'node_modules', 'prettier', 'bin-prettier.js'),
       '--config',
       join(root, '.prettierrc'),
       '--write',
-      join(root, 'packages/norman-conquest/maps.ts'),
+      drawn,
     ]);
 
     expect(
       readFileSync(join(root, 'packages/norman-conquest/maps.ts'), 'utf8')
-    ).to.equal(before);
+    ).to.equal(readFileSync(drawn, 'utf8'));
   });
 
   it('stand every unit on ground it can stand on, and nobody on an enemy’s tile', (): void => {

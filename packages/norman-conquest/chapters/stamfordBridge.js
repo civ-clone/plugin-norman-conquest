@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.stamfordBridge = exports.NORSE_TO_SPARE = exports.ORRE_COMES = exports.BRIDGE = void 0;
+exports.stamfordBridge = exports.NORSE_TO_SPARE = exports.ORRE_COMES = exports.FAR_BANK = exports.BRIDGE = void 0;
 const Units_1 = require("../Units");
 const Civilizations_1 = require("../Civilizations");
 const Leaders_1 = require("../Leaders");
@@ -12,6 +12,14 @@ const Governments_1 = require("@civ-clone/civ1-government/Governments");
 const TileImprovements_1 = require("@civ-clone/civ1-world/TileImprovements");
 const maps_1 = require("../maps");
 exports.BRIDGE = (0, ground_1.at)(12, 8);
+/** The far bank of the Derwent: each row of the map, east of the river, which bends. */
+exports.FAR_BANK = maps_1.stamfordBridge
+    .trim()
+    .split('\n')
+    .map((row, y) => {
+    const x = row.lastIndexOf('r') + 1;
+    return { x, y, width: row.length - x, height: 1 };
+});
 /** The turn Eystein Orri's men reach the field from the ships, and how many of the Norse may be let go home. */
 exports.ORRE_COMES = 13, exports.NORSE_TO_SPARE = 3;
 /**
@@ -97,11 +105,7 @@ exports.stamfordBridge = {
     objectives: (0, objectives_1.story)('stamford-bridge', (0, objectives_1.fallen)(Units_1.KingHarold), [
         {
             id: 'take-the-bridge',
-            condition: {
-                type: 'units-in-area',
-                area: { x: 13, y: 0, width: 13, height: 18 },
-                count: 3,
-            },
+            condition: (0, objectives_1.ashore)(exports.FAR_BANK, 3),
         },
         {
             id: 'hardrada',

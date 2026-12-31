@@ -218,8 +218,10 @@ thames.rows = rows;
 thames.line('r', [23, 8], [18, 8], [15, 9], [12, 9], [9, 7], [6, 7], [6, 3], [0, 3]);
 maps.southEast = thames.toString();
 
+// Into the package, or the file named.
 writeFileSync(
-  join(__dirname, '..', 'packages', 'norman-conquest', 'maps.ts'),
+  process.argv[2] ??
+    join(__dirname, '..', 'packages', 'norman-conquest', 'maps.ts'),
   [
     '// Made by tools/make-maps.js: change that, and run it.',
     ...Object.entries(maps).map(

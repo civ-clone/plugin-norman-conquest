@@ -130,17 +130,17 @@ i18next.addResources('en', 'default', {
   'Civilopedia.text.Fyrdman':
     'Men of the shires, called out to serve the king with spear and shield. They could be kept only so long: in September 1066 the army that had watched the south coast all summer went home, its food gone.\n\nBrave behind a shield wall and quick to break one, they are the likeliest to run after an enemy who rides away. Each soldier beside them adds a tenth to their defence, up to three tenths.',
   'Civilopedia.text.NormanKnight':
-    'Mounted soldiers in mail, with lance, sword and long shield. They strike hardest of all and move two tiles a turn, but a horse will not run onto a hedge of spears.\n\nWhen a knight steps back from fyrdmen, some of them may leave their line to follow. That is one way to take a hill that cannot be stormed.',
+    'Mounted soldiers in mail, with lance, sword and long shield. They strike hardest of all and move two tiles a turn, but a shield wall stands against a horse as it does against a man on foot.\n\nWhen a knight steps back from fyrdmen, some of them may leave their line to follow. That is one way to take a hill that cannot be stormed.',
   'Civilopedia.text.NormanFoot':
-    'Foot soldiers in mail, with spear and sword, from Normandy, Brittany, Flanders and France. They went up the hill at Hastings after the archers and before the horse.\n\nThe best of William’s men to hold ground, or a town.',
+    'Foot soldiers in mail, with spear and sword, from Normandy, Brittany, Flanders and France. They went up the hill at Hastings after the archers and before the horse.\n\nThey hold ground, or a town, as well as the knights do, and are sooner raised.',
   'Civilopedia.text.NormanArcher':
     'Archers with short bows, and some with crossbows, mostly without mail. The English had few of their own.\n\nThey are weak when attacked, but come to little harm when they do the attacking: use them to wear a line down before others strike it.',
   'Civilopedia.text.NormanShip':
     'One of the open ships built for the invasion in the spring and summer of 1066. It carries three units, horses and all.',
   'Civilopedia.text.NorseWarrior':
-    'Men of Harald Hardrada’s host, from Norway, Orkney and beyond, with round shields, spears and axes. At Stamford Bridge many had left their mail with the ships.\n\nEach soldier beside them adds a tenth to their defence, up to three tenths.',
+    'Men of Harald Hardrada’s host, from Norway, Orkney and beyond, with round shields, spears and axes. At Stamford Bridge many had left their mail with the ships, or so the sagas say.\n\nEach soldier beside them adds a tenth to their defence, up to three tenths.',
   'Civilopedia.text.BridgeAxeman':
-    'A man who held the bridge over the Derwent alone, it is said, until someone floated beneath it and speared him from below. The story is a late addition to one manuscript of the Anglo-Saxon Chronicle, and may be only a story.\n\nFyrdmen, with their spears, are the ones to send against him.',
+    'A man who held the bridge over the Derwent alone, it is said, until someone floated beneath it and speared him from below. The story is a late addition to one manuscript of the Anglo-Saxon Chronicle, and may be only a story.\n\nFyrdmen strike twice as hard at him with their spears as at anyone else, and are easier spared than huscarls.',
   'Civilopedia.text.KingHarold':
     'Harold Godwinson, earl of Wessex and then king: the richest man in England after King Edward, and an experienced soldier.\n\nThose beside him fight a quarter harder. If he falls, all is lost.',
   'Civilopedia.text.DukeWilliam':
@@ -169,14 +169,14 @@ i18next.addResources('en', 'default', {
   'Campaign.norman-conquest.chapters.fulford.briefing':
     'All summer Harold has kept an army on the south coast, watching for William. On 8 September, with the food gone and the harvest waiting, he sent it home.\n\nThen word came from the north. Harald Hardrada has sailed up the Humber with some 300 ships, and with him is Tostig, Harold’s own brother, who wants his earldom back. They are marching on York.\n\nHarold is days away. Between the Norse and the city stand only two young brothers, Earl Edwin and Earl Morcar, drawn up behind a beck at Fulford with the river on one side and a marsh on the other.\n\nYou are Morcar. Keep your men shoulder to shoulder, as every soldier in a line shields the next. You cannot win this field, but you can make the Norse pay for it. Then bring both earls back to York alive.',
   'Campaign.norman-conquest.chapters.fulford.won':
-    'The line is broken, but both earls are alive, and the Norse have paid for the road.\n\nSo it was on the day. The English struck first and pushed the weaker end of the Norse line back into the marsh, until Hardrada came in with his best men and broke them against the river. A great many were killed on both sides. York opened its gates and gave hostages, and the Norse went to wait for more of them at a crossing of the Derwent, called Stamford Bridge.\n\nThey did not know that Harold was already on the road.',
+    'The line is broken, but both earls are alive, and the Norse have paid for the road.\n\nSo it was on the day: a hard fight, the Anglo-Saxon Chronicle says, with a great many killed on both sides, and the Norse left with the field. The sagas, written down long after in Iceland, have the English push the weaker end of the Norse line back into the marsh, until Hardrada came in with his best men and broke them against the river. York opened its gates and gave hostages, and the Norse went to wait for more of them at a crossing of the Derwent, called Stamford Bridge.\n\nThey did not know that Harold was already on the road.',
   'Campaign.norman-conquest.chapters.fulford.lost':
-    'An earl is dead, or caught outside York with the day gone, and the north has nobody left to lead it.\n\nIn 1066 both brothers got away. Hold the beck while it can be held, let the Norse come to your shields, and start the earls for York before Tostig is round the marsh.',
+    'An earl is dead, or the day has gone with the Norse not made to pay or an earl still outside York.\n\nIn 1066 both brothers got away. Hold the beck while it can be held, let the Norse come to your shields, and start the earls for York before Tostig is round the marsh.',
 
   'Campaign.norman-conquest.chapters.stamford-bridge.title': 'Stamford Bridge',
   'Campaign.norman-conquest.chapters.stamford-bridge.when': '25 September 1066',
   'Campaign.norman-conquest.chapters.stamford-bridge.briefing':
-    'Harold did not wait to hear how it ended at Fulford. He called his men together and drove them north, some 190 miles in little more than a week, and gathered others as he went. He was at Tadcaster on 24 September and marched straight through York the next morning.\n\nThe Norse are at Stamford Bridge, in the sun, some on this bank of the Derwent and the rest beyond it. They are waiting for hostages. It is a warm day, and many have left their mail with the ships.\n\nThey have only now seen the dust on the road, and under it the glint of weapons, shining like ice, as an Icelander told it long after.\n\nYou are Harold. Get across the bridge, and leave no army here to come back.',
+    'Harold did not wait to hear how it ended at Fulford. He called his men together and drove them north, some 190 miles in little more than a week, and gathered others as he went. He was at Tadcaster on 24 September and marched straight through York the next morning.\n\nThe Norse are at Stamford Bridge, in the sun, some on this bank of the Derwent and the rest beyond it. They are waiting for hostages. It is a warm day, the sagas say, and many have left their mail with the ships.\n\nThey have only now seen the dust on the road, and under it the glint of weapons, shining like ice, as an Icelander told it long after.\n\nYou are Harold. Get across the bridge, and leave no army here to come back.',
   'Campaign.norman-conquest.chapters.stamford-bridge.won':
     'Hardrada is dead, and Tostig with him. Harold let the king’s son Olaf go home, on his word never to come back. The Norse had come in some 300 ships. Twenty-four were enough to take away the living.\n\nIt was one of the greatest victories an English king had won, and he had a few days to enjoy it.\n\nOn 27 September the wind in the Channel went round to the south.',
   'Campaign.norman-conquest.chapters.stamford-bridge.lost':
@@ -186,7 +186,7 @@ i18next.addResources('en', 'default', {
   'Campaign.norman-conquest.chapters.crossing.when':
     '25 September to 13 October 1066',
   'Campaign.norman-conquest.chapters.crossing.briefing':
-    'Now the other side of the story.\n\nWilliam of Normandy says that King Edward, his kinsman, promised him the crown. He says that Harold, who had been in his hands a year or two before, swore on holy relics to help him to it. Norman writers all tell of the oath. English ones do not mention it.\n\nHe has spent the year building ships and gathering men, from Brittany, Flanders and France as well as Normandy. Storms drove the fleet along the coast to Saint-Valery, and there it has lain while the wind blew the wrong way. The relics of the saint have been carried out, and everyone has prayed for a south wind.\n\nYou are William. When the wind turns, get your army over the Channel, take Pevensey and Hastings, build a castle, and be there when Harold comes.',
+    'Now the other side of the story.\n\nWilliam of Normandy says that King Edward, his kinsman, promised him the crown. He says that Harold, who had been in his hands a year or two before, swore on holy relics to help him to it. Norman writers make much of the oath. The Anglo-Saxon Chronicle, written in England at the time, does not mention it.\n\nHe has spent the year building ships and gathering men, from Brittany, Flanders and France as well as Normandy. Storms drove the fleet along the coast to Saint-Valery, and there it has lain while the wind blew the wrong way. The relics of the saint have been carried out, and everyone has prayed for a south wind.\n\nYou are William. When the wind turns, get your army over the Channel, take Pevensey and Hastings, build a castle, and be there when Harold comes.',
   'Campaign.norman-conquest.chapters.crossing.won':
     'The Normans are ashore, and there is a castle at Hastings.\n\nNobody met them on the beach. For two weeks they stayed close to their ships and lived off the country, burning and taking what they needed. It was Harold’s own country, and that may have been why.\n\nHarold heard that they had landed soon after his victory in the north. He came south as fast as he had gone, stopped about a week in London, and would not wait for more men. On the evening of 13 October he reached the edge of the Weald, and an old apple tree on a hill.',
   'Campaign.norman-conquest.chapters.crossing.lost':
@@ -196,7 +196,7 @@ i18next.addResources('en', 'default', {
   'Campaign.norman-conquest.chapters.senlac.when':
     '14 October 1066, for Harold',
   'Campaign.norman-conquest.chapters.senlac.briefing':
-    'Harold has brought perhaps 7,000 men to a ridge across the London road. Many are worn out, some are still on their way, and Edwin and Morcar are not with him. William was up before dawn, and is already at the foot of the slope with about as many: archers, foot and some 2,000 horse.\n\nThe English have few archers and will fight on foot. But they have the hill. They stand shield to shield along the top of it, the huscarls in the front with their axes, and Harold’s standard behind them.\n\nIt is nine in the morning. By six the light will be gone.\n\nYou are Harold. Hold the ridge until dark, and stay alive. Do not let your men chase anyone down the slope.\n\nThis chapter asks what might have been. The next tells what was.',
+    'Harold has brought perhaps 7,000 men to a ridge across the London road. Many are worn out, some are still on their way, and Edwin and Morcar are not with him. William was up before dawn, and is already at the foot of the slope with about as many: archers, foot and some 2,000 horse.\n\nThe English have few archers and will fight on foot. But they have the hill. They stand shield to shield along the top of it, the huscarls in the front with their axes, and Harold’s standard behind them.\n\nIt is nine in the morning. By half past five the light will be gone.\n\nYou are Harold. Hold the ridge until dark, and stay alive. Do not let your men chase anyone down the slope.\n\nThis chapter asks what might have been. The next tells what was.',
   'Campaign.norman-conquest.chapters.senlac.won':
     'It is dark, the king is alive, and the English still hold the hill. William has nowhere to go but the sea.\n\nIt very nearly happened. The line stood for most of a long day, which was rare when most battles were over in an hour or two. More men were on their way, and William could get none that week. Another hour might have been enough.\n\nBut it is not what happened. Now go down to the foot of the hill.',
   'Campaign.norman-conquest.chapters.senlac.lost':
@@ -208,7 +208,7 @@ i18next.addResources('en', 'default', {
   'Campaign.norman-conquest.chapters.hastings.briefing':
     'The same morning, from the bottom of the hill.\n\nThe Bretons are on the left, the Normans in the middle, and the French and Flemings on the right. The archers are in front, the foot behind them, and the horse behind those. Above them is a wall of shields from one end of the ridge to the other.\n\nThey have to break it today. They are in a hostile country with their backs to the sea, and Harold will have more men tomorrow.\n\nYou are William. Wear the wall down with arrows, strike where it is thin, and if it will not break, make it come to you: when your knights ride away from fyrdmen, some of them may follow. Kill Harold before the light goes.',
   'Campaign.norman-conquest.chapters.hastings.won':
-    'King Harold is dead, and his brothers Gyrth and Leofwine with him.\n\nNobody can say for certain how he died. An early account from Italy has him struck by an arrow in the eye. Another tells of four knights who cut him down. The Bayeux Tapestry may show either, or both.\n\nThe English fled as it grew dark, and some turned in the half-light and killed the horsemen who followed them over broken ground. Years later William founded an abbey here, and it is said the high altar was set on the spot where Harold fell. The town around it is called Battle.\n\nBut nobody has offered William the crown.',
+    'King Harold is dead, and his brothers Gyrth and Leofwine with him.\n\nNobody can say for certain how he died. An early account from Italy, which survives only in a later French version, has him struck by an arrow in the eye. Another tells of four knights who cut him down. The Bayeux Tapestry may show either, or both.\n\nThe English fled as it grew dark, and some turned in the half-light and killed the horsemen who followed them over broken ground. Years later William founded an abbey here, and it is said the high altar was set on the spot where Harold fell. The town around it is called Battle.\n\nBut nobody has offered William the crown.',
   'Campaign.norman-conquest.chapters.hastings.lost':
     'The light has gone, or the duke has, and the English still stand on the hill.\n\nIn 1066 it took all day. Send the archers first and keep at it, so that the foot and the horse strike men who are already hurt. Draw the English down a few at a time, and keep the knights together with the duke for the last attack.',
 
@@ -219,7 +219,7 @@ i18next.addResources('en', 'default', {
   'Campaign.norman-conquest.chapters.crown.won':
     'On Christmas Day 1066, in Westminster Abbey, Archbishop Ealdred of York set the crown on William’s head.\n\nEven then it went wrong. The people inside were asked in English and in French whether they would have him as king, and shouted that they would. The guards outside took the noise for a riot, and set fire to the houses round about. The crowd ran out, and the service was finished by a few shaking priests, over a king who was shaking too.\n\nThe fighting was not over. There were risings for years, and what William did to put down the north in the winter of 1069 was remembered with horror. But England never had an English-speaking court again until long after everyone in this story was dead. Its castles and cathedrals and a great many of its words are Norman still.\n\nHarold had been king for forty weeks and a day.',
   'Campaign.norman-conquest.chapters.crown.lost':
-    'Christmas has come, and there is no crown for William.\n\nIn 1066 the towns gave up one by one, most without a fight. Do not storm London or its bridge. Send some of the army to Dover and Canterbury and some west to Winchester at the same time, then cross at Wallingford and take the duke himself to Berkhamsted.',
+    'Christmas has come with no crown for William, or the duke has not lived to see it.\n\nIn 1066 the towns gave up one by one, most without a fight. Do not storm London or its bridge. Send some of the army to Dover and Canterbury and some west to Winchester at the same time, then cross at Wallingford and take the duke himself to Berkhamsted. Keep him with the army, and leave him time to reach London from there.',
 });
 
 // What each chapter asks, by each step's id: a title, the story shown while it is the step in hand, and what is said
@@ -230,14 +230,14 @@ i18next.addResources('en', 'default', {
   'Objectives.norman-conquest-fulford-make-them-pay.story':
     'The Norse are coming up the road from Riccall, where they have left their ships, and not all of them are here yet. The beck in front of you is the best place to meet them.\n\nBeat six of the Norse, and keep both earls alive.',
   'Objectives.norman-conquest-fulford-make-them-pay.completed':
-    'The Norse have paid dearly.\n\nThe English did well at first, and drove one end of the Norse line back into the marsh.',
+    'The Norse have paid dearly.\n\nThe English did well at first, the sagas say, and drove one end of the Norse line back into the marsh.',
 
   'Objectives.norman-conquest-fulford-back-to-york.title':
     'Bring the earls back to York',
   'Objectives.norman-conquest-fulford-back-to-york.story':
     'Hardrada’s best men are on the field and Tostig is coming round the marsh. Nothing more can be done here, and Harold will need the north to have its earls.\n\nGet Earl Edwin and Earl Morcar into York, or to its gates: the tiles around it.',
   'Objectives.norman-conquest-fulford-back-to-york.completed':
-    'Both earls are back in York.\n\nMany of those with them were not so lucky, and were driven into the river and the marsh.',
+    'Both earls are back in York.\n\nMany of those with them were not so lucky. So many fell in the marsh, the sagas say, that the Norse could cross it dry-shod.',
 
   'Objectives.norman-conquest-stamford-bridge-take-the-bridge.title':
     'Take the bridge',
@@ -263,9 +263,9 @@ i18next.addResources('en', 'default', {
   'Objectives.norman-conquest-stamford-bridge-orres-storm.title':
     'Weather Orri’s storm',
   'Objectives.norman-conquest-stamford-bridge-orres-storm.story':
-    'Eystein Orri, who was to marry Hardrada’s daughter, is running here from the ships at Riccall with the men who were left there, in full mail in the heat.\n\nStop them when they come from the south. Leave no more than three of the Norse on the field.',
+    'Eystein Orri, who was to marry Hardrada’s daughter, is coming from the ships at Riccall with the men who were left there: at a run, the sagas say, in full mail in the heat.\n\nStop them when they come from the south. Leave no more than three of the Norse on the field.',
   'Objectives.norman-conquest-stamford-bridge-orres-storm.completed':
-    'The last of the Norse are broken.\n\nIt was the hardest fighting of the day, and it was remembered as Orri’s storm. Some of those men died of nothing but the run.',
+    'The last of the Norse are broken.\n\nThe sagas call it the hardest fighting of the day, and say that it was remembered as Orri’s storm, and that some of those men died of nothing but the run.',
 
   'Objectives.norman-conquest-crossing-cross.title': 'Cross the Channel',
   'Objectives.norman-conquest-crossing-cross.story':
@@ -289,7 +289,7 @@ i18next.addResources('en', 'default', {
   'Objectives.norman-conquest-crossing-until-harold-comes.title':
     'Hold Hastings until Harold comes',
   'Objectives.norman-conquest-crossing-until-harold-comes.story':
-    'Harold has heard, and is on his way south. No account tells of more than raiding before he came, but here the men of Sussex and Kent will not wait for him.\n\nStill hold Hastings when 13 October comes.',
+    'Harold has heard, and is on his way south. No account tells of more than raiding before he came, but here the men of Sussex and Kent will not wait for him, and the first of his own riders are ahead of him.\n\nStill hold Hastings when 13 October comes.',
   'Objectives.norman-conquest-crossing-until-harold-comes.completed':
     'Hastings is held, and Harold is a few miles off.\n\nWilliam’s scouts told him that same evening, and he had his men stand to arms all night.',
 
@@ -309,7 +309,7 @@ i18next.addResources('en', 'default', {
 
   'Objectives.norman-conquest-senlac-until-dark.title': 'Hold until dark',
   'Objectives.norman-conquest-senlac-until-dark.story':
-    'William has nothing left to try but everything at once. The archers are shooting high, to drop their arrows behind the shields.\n\nHold the ridge until it is dark, with Harold alive.',
+    'William has nothing left to try but everything at once. Later writers say that he had the archers shoot high, to drop their arrows behind the shields.\n\nHold the ridge until it is dark, with Harold alive.',
   'Objectives.norman-conquest-senlac-until-dark.completed':
     'The light has gone, and the English have not.\n\nIt was in this last hour that Harold was killed.',
 
@@ -322,7 +322,7 @@ i18next.addResources('en', 'default', {
   'Objectives.norman-conquest-hastings-first-attack.title':
     'Send in the first attack',
   'Objectives.norman-conquest-hastings-first-attack.story':
-    'The archers go up first, then the foot, then the horse, as at every battle William has fought.\n\nBeat two of the English.',
+    'The archers go up first, then the foot, then the horse.\n\nBeat two of the English.',
   'Objectives.norman-conquest-hastings-first-attack.completed':
     'The first attack has gone in, and the wall still stands.\n\nIt was thrown back. On the left the Bretons broke and ran, and the men beside them began to go too.',
 
@@ -374,7 +374,7 @@ i18next.addResources('en', 'default', {
 
   'Objectives.norman-conquest-crown-crowned.title': 'Ride into London',
   'Objectives.norman-conquest-crown-crowned.story':
-    'The way is open, and the abbey King Edward built at Westminster is ready for a coronation.\n\nBring Duke William into London by Christmas Day.',
+    'The way is open, and the abbey King Edward built at Westminster is ready for a coronation.\n\nLondon is yours. Bring Duke William there, or to Westminster beside it, by Christmas Day.',
   'Objectives.norman-conquest-crown-crowned.completed':
     'William is in London, and is to be king.\n\nHe was crowned on Christmas Day.',
 });

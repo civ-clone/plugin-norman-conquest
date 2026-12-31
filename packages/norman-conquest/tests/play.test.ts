@@ -82,7 +82,7 @@ describe('norman-conquest: each chapter played', function (): void {
           played: Seen[] = [];
 
         // Which way a battle goes turns on its rolls: whoever plays well wins most of them, and not every one.
-        for (let seed = 1; seed <= 5; seed++) {
+        for (let seed = 1; seed <= 8; seed++) {
           const seen = await play(['play', id, file], 'autopilot', seed);
 
           played.push(seen);

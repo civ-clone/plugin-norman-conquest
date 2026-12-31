@@ -13,7 +13,8 @@
 import { dirname, join } from 'path';
 import { existsSync, readFileSync, writeFileSync, writeSync } from 'fs';
 
-// Before any engine module is evaluated: every game is the same game.
+// Before any engine module is evaluated: the rolls follow from the seed. How a game goes needn't be the same twice for all
+//  that, as the players' turns wait on timers.
 let seed = Number(process.env.NORMAN_CONQUEST_SEED ?? 1) >>> 0;
 
 Math.random = (): number => {

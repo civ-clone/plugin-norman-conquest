@@ -246,8 +246,6 @@ export const registerChapter = (chapter: Chapter, game: Game): void => {
     );
   }
 
-  registered.set(game, chapter.id);
-
   const { id, scenario, order, crossings, shallows = [], landmarks } = chapter,
     rules = game.rules,
     size = { width: scenario.map.width, height: scenario.map.height },
@@ -317,6 +315,9 @@ export const registerChapter = (chapter: Chapter, game: Game): void => {
 
     define();
   }
+
+  // Last, so that one that failed part of the way isn't taken for one that's ready.
+  registered.set(game, chapter.id);
 };
 
 export default registerChapter;

@@ -24,7 +24,8 @@ exports.WIND_RULE = 'norman-conquest-crossing:unit/can-enter/wind';
  * The crossing. William's fleet lay at Saint-Valery on the Somme while the wind stayed in the west, sailed on 27
  *  September as soon as it turned, and came ashore at Pevensey on the 28th with nobody there to stop it. He moved to
  *  Hastings, built a castle and lived off the country, which was Harold's own, until Harold came. That anybody marched
- *  on him before then is the game's: no source tells of more than raiding.
+ *  on him before then is the game's, Harold's first riders among them: no source tells of more than raiding, and Harold
+ *  was still in London on the 9th, when they come.
  */
 exports.crossing = {
     id: 'crossing',
@@ -112,11 +113,7 @@ exports.crossing = {
     objectives: (0, objectives_1.story)('crossing', (0, objectives_1.fallen)(Units_1.DukeWilliam), [
         {
             id: 'cross',
-            condition: {
-                type: 'units-in-area',
-                area: { x: 2, y: 2, width: 16, height: 5 },
-                count: 5,
-            },
+            condition: (0, objectives_1.ashore)([{ x: 2, y: 2, width: 16, height: 5 }], 5),
         },
         {
             id: 'pevensey',
@@ -130,7 +127,7 @@ exports.crossing = {
                 type: 'all-of',
                 conditions: [
                     (0, objectives_1.holds)(exports.HASTINGS.x, exports.HASTINGS.y),
-                    { type: 'improvement-built', improvement: CityImprovements_1.NormanCastle.name },
+                    (0, objectives_1.castleAt)(exports.HASTINGS.x, exports.HASTINGS.y),
                 ],
             },
         },

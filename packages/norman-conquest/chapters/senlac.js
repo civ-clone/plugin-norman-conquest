@@ -13,8 +13,8 @@ const TileImprovements_1 = require("@civ-clone/civ1-world/TileImprovements");
 const maps_1 = require("../maps");
 // The battle has two chapters on one field: Harold's, who has only to be there when it is dark, and William's, who has
 //  until then.
-/** Half an hour a turn from nine in the morning: the light goes at about six, on the nineteenth. */
-exports.DUSK = 19;
+/** Half an hour a turn from nine in the morning: the sun set at about five, and it was dark by the eighteenth. */
+exports.DUSK = 18;
 /** The ridge the English stood on, and what of it is lost when hardly anyone is left there. */
 exports.RIDGE = (0, ground_1.tilesOf)(maps_1.senlac, 'h', [0, 0, 25, 8]), exports.RIDGE_AREA = { x: 5, y: 4, width: 16, height: 5 }, exports.RIDGE_LOST = 3;
 /** Where the Bretons stood, on the Norman left. */
@@ -35,7 +35,13 @@ const field = (chapter, english) => ({
     calendar: {
         firstYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 14, hour: 9 }),
         yearsPerTurn: (0, core_scenario_1.daysPerTurn)(1 / 48, 1066),
-        lastYear: (0, core_scenario_1.yearOfDate)({ year: 1066, month: 10, day: 14, hour: 18 }),
+        // The last turn anybody fights in. Harold's chapter is won as the next one starts, in the dark.
+        lastYear: (0, core_scenario_1.yearOfDate)({
+            year: 1066,
+            month: 10,
+            day: 14,
+            hour: english ? 18 : 17,
+        }),
         lastYearReason: objectives_1.LOST_REASON,
     },
     seats: [
@@ -124,7 +130,7 @@ exports.senlac = {
         {
             id: 'until-dark',
             requires: ['the-afternoon'],
-            condition: { type: 'turn-reached', turn: exports.DUSK - 1 },
+            condition: { type: 'turn-reached', turn: exports.DUSK },
             wins: true,
         },
     ]),

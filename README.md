@@ -39,8 +39,10 @@ A campaign is any package that says `"civ-clone": { "campaign": { "id", "chapter
 
 - **The hours and the numbers** of each battle are a guess, and a unit stands for some hundreds.
 - **Holding until dark** as Harold is what might have been. The chapter says so, and the next tells what was.
-- **The men of Sussex and Kent** march on Hastings in The Crossing. No source tells of more than raiding before Harold
-  came.
+- **The men of Sussex and Kent**, and the first of Harold's own riders, march on Hastings in The Crossing. No source
+  tells of more than raiding before Harold came, and he was in London until about the 11th.
+- **The course of Fulford**, the mail left at the ships and Orri's run come from the sagas, written some 150 years after,
+  and the archers shooting high from later writers. The texts say so.
 - **The man on the bridge**, the seven feet of ground and the arrow in the eye are told as stories, as they come from
   later or single sources. That the knights fled on purpose is what William's own side wrote, and is doubted.
 

@@ -170,7 +170,6 @@ const registerChapter = (chapter, game) => {
     if (already !== undefined) {
         throw new Error(`A game has one chapter of the Norman Conquest: it has ${already}, and ${chapter.id} was asked for.`);
     }
-    registered.set(game, chapter.id);
     const { id, scenario, order, crossings, shallows = [], landmarks } = chapter, rules = game.rules, size = { width: scenario.map.width, height: scenario.map.height }, brokeRanks = chapter.objectives
         .filter(({ id: step }) => step.endsWith('-draw-them-down'))
         .map(({ id: step }) => step);
@@ -206,6 +205,8 @@ const registerChapter = (chapter, game) => {
         };
         define();
     }
+    // Last, so that one that failed part of the way isn't taken for one that's ready.
+    registered.set(game, chapter.id);
 };
 exports.registerChapter = registerChapter;
 exports.default = exports.registerChapter;

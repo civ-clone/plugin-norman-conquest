@@ -159,7 +159,8 @@ exports.crown = {
                     (0, objectives_1.holds)(exports.LONDON.x, exports.LONDON.y),
                     {
                         type: 'units-in-area',
-                        area: { x: exports.LONDON.x, y: exports.LONDON.y, width: 1, height: 1 },
+                        // Westminster is outside the city, to the west.
+                        area: { x: exports.LONDON.x - 1, y: exports.LONDON.y - 1, width: 3, height: 3 },
                         unit: Units_1.DukeWilliam.name,
                     },
                 ],

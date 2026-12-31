@@ -1,5 +1,8 @@
+import { Area } from '../Field';
 import Chapter from '../Chapter';
 export declare const BRIDGE: import('@civ-clone/core-scenario').Position;
+/** The far bank of the Derwent: each row of the map, east of the river, which bends. */
+export declare const FAR_BANK: Area[];
 /** The turn Eystein Orri's men reach the field from the ships, and how many of the Norse may be let go home. */
 export declare const ORRE_COMES = 13,
   NORSE_TO_SPARE = 3;

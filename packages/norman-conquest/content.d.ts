@@ -20,8 +20,8 @@ export declare const LEVELS: number[];
 export declare const SHIELD_WALL = 'ShieldWall';
 export declare const LEADERS: (typeof KingHarold)[];
 /**
- * How the campaign's battles are fought. Both the English and the Norse fought on foot behind a wall of shields. A
- *  horse won't charge home on a wall of spears held by men who stand, archers strike from where they can hardly be
+ * How the campaign's battles are fought. Both the English and the Norse fought on foot behind a wall of shields. It
+ *  shelters them from horse and foot alike, archers strike from where they can hardly be
  *  struck, and arrows dropping from above are what a wall is least shelter from. A spear thrust up between the planks
  *  is how the man on the bridge is said to have died.
  */

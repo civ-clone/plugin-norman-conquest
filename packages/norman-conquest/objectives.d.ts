@@ -2,6 +2,7 @@ import {
   ObjectiveCondition,
   ObjectiveDefinition,
 } from '@civ-clone/core-objective';
+import { Area } from './Field';
 import Chapter from './Chapter';
 import Civilization from '@civ-clone/core-civilization/Civilization';
 import Game from '@civ-clone/core-game/Game';
@@ -12,9 +13,18 @@ export declare const WON_REASON = 'norman-conquest-won',
   LOST_REASON = 'norman-conquest-lost';
 /** The condition types of the campaign's own. */
 export declare const HOLDS_PLACE = 'norman-conquest:holds-place',
-  FEW_IN_AREA = 'norman-conquest:few-in-area';
+  FEW_IN_AREA = 'norman-conquest:few-in-area',
+  CASTLE_AT = 'norman-conquest:castle-at',
+  ASHORE = 'norman-conquest:ashore';
 /** The city on this tile is the player's. */
 export declare const holds: (x: number, y: number) => ObjectiveCondition;
+/** There is a castle in the player's city on this tile, and not only in another of theirs. */
+export declare const castleAt: (x: number, y: number) => ObjectiveCondition;
+/** So many of the player's units are on dry land in one of these areas: nobody aboard a ship, and no ship. */
+export declare const ashore: (
+  areas: Area[],
+  count: number
+) => ObjectiveCondition;
 /** One of `civilization` (the player's own if not given) is dead, or none was ever there. */
 export declare const fallen: (
   unit: typeof Unit,

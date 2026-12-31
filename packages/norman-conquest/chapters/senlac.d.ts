@@ -1,7 +1,7 @@
 import Chapter from '../Chapter';
 import { Position } from '@civ-clone/core-scenario';
-/** Half an hour a turn from nine in the morning: the light goes at about six, on the nineteenth. */
-export declare const DUSK = 19;
+/** Half an hour a turn from nine in the morning: the sun set at about five, and it was dark by the eighteenth. */
+export declare const DUSK = 18;
 /** The ridge the English stood on, and what of it is lost when hardly anyone is left there. */
 export declare const RIDGE: Position[],
   RIDGE_AREA: {

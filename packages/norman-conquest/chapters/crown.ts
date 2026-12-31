@@ -201,7 +201,8 @@ export const crown: Chapter = {
           holds(LONDON.x, LONDON.y),
           {
             type: 'units-in-area',
-            area: { x: LONDON.x, y: LONDON.y, width: 1, height: 1 },
+            // Westminster is outside the city, to the west.
+            area: { x: LONDON.x - 1, y: LONDON.y - 1, width: 3, height: 3 },
             unit: DukeWilliam.name,
           },
         ],

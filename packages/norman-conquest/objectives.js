@@ -3,7 +3,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.registerObjectivesOf = exports.count = exports.objectiveRuleIds = exports.story = exports.fallen = exports.holds = exports.FEW_IN_AREA = exports.HOLDS_PLACE = exports.LOST_REASON = exports.WON_REASON = void 0;
+exports.registerObjectivesOf = exports.count = exports.objectiveRuleIds = exports.story = exports.fallen = exports.ashore = exports.castleAt = exports.holds = exports.ASHORE = exports.CASTLE_AT = exports.FEW_IN_AREA = exports.HOLDS_PLACE = exports.LOST_REASON = exports.WON_REASON = void 0;
 const core_objective_1 = require("@civ-clone/core-objective");
 const Field_1 = require("./Field");
 const Captured_1 = __importDefault(require("@civ-clone/core-city/Rules/Captured"));
@@ -12,6 +12,7 @@ const Destroyed_1 = __importDefault(require("@civ-clone/core-unit/Rules/Destroye
 const Effect_1 = __importDefault(require("@civ-clone/core-rule/Effect"));
 const Yields_1 = require("@civ-clone/civ1-treasury/Yields");
 const Low_1 = __importDefault(require("@civ-clone/core-rule/Priorities/Low"));
+const CityImprovements_1 = require("./CityImprovements");
 const Moved_1 = __importDefault(require("@civ-clone/core-unit/Rules/Moved"));
 const Seated_1 = __importDefault(require("@civ-clone/civ1-player/Rules/Seated"));
 const isHuman_1 = __importDefault(require("@civ-clone/civ1-difficulty/isHuman"));
@@ -19,7 +20,13 @@ const core_scenario_1 = require("@civ-clone/core-scenario");
 /** Why a chapter ends when what it asks has been done, and when it can't be any more. */
 exports.WON_REASON = 'norman-conquest-won', exports.LOST_REASON = 'norman-conquest-lost';
 /** The condition types of the campaign's own. */
-exports.HOLDS_PLACE = 'norman-conquest:holds-place', exports.FEW_IN_AREA = 'norman-conquest:few-in-area';
+exports.HOLDS_PLACE = 'norman-conquest:holds-place', exports.FEW_IN_AREA = 'norman-conquest:few-in-area', exports.CASTLE_AT = 'norman-conquest:castle-at', exports.ASHORE = 'norman-conquest:ashore';
+const isArea = (area) => wholeNumbers(['x', 'y', 'width', 'height'].map((key) => area === null || area === void 0 ? void 0 : area[key])), cityAt = (game, player, x, y) => {
+    var _a;
+    return (_a = game.cities
+        .getByPlayer(player)
+        .find((city) => !city.destroyed() && city.tile().x() === x && city.tile().y() === y)) !== null && _a !== void 0 ? _a : null;
+};
 const wholeNumbers = (values) => values.every((value) => Number.isInteger(value) && value >= 0);
 // Read from the map, and not by a city's id as `city-held` is, so a chapter's objectives can be defined as it loads,
 //  in a new game and in a loaded one alike.
@@ -29,21 +36,44 @@ const conditionTypes = [
         parameters: ['x', 'y'],
         check: ({ x, y }) => wholeNumbers([x, y]) ? [] : ['needs `x` and `y`, a tile’s'],
         evaluate: ({ x, y }, { game, player }) => ({
-            current: Number(game.cities
-                .getByPlayer(player)
-                .some((city) => !city.destroyed() &&
-                city.tile().x() === x &&
-                city.tile().y() === y)),
+            current: Number(cityAt(game, player, x, y) !== null),
             target: 1,
+        }),
+    },
+    {
+        name: exports.CASTLE_AT,
+        parameters: ['x', 'y'],
+        check: ({ x, y }) => wholeNumbers([x, y]) ? [] : ['needs `x` and `y`, a tile’s'],
+        evaluate: ({ x, y }, { game, player }) => {
+            const city = cityAt(game, player, x, y);
+            return {
+                current: Number(city !== null &&
+                    game.cityImprovements
+                        .getByCity(city)
+                        .some((improvement) => improvement instanceof CityImprovements_1.NormanCastle)),
+                target: 1,
+            };
+        },
+    },
+    {
+        name: exports.ASHORE,
+        parameters: ['areas', 'count'],
+        check: ({ areas, count }) => wholeNumbers([count]) && Array.isArray(areas) && areas.every(isArea)
+            ? []
+            : ['needs `areas`, a list of `{ x, y, width, height }`, and `count`'],
+        evaluate: ({ areas, count }, { game, player }) => ({
+            current: game.units
+                .getByPlayer(player)
+                .filter((unit) => !unit.destroyed() &&
+                unit.tile().isLand() &&
+                areas.some((area) => (0, Field_1.isIn)(unit.tile(), area))).length,
+            target: count,
         }),
     },
     {
         name: exports.FEW_IN_AREA,
         parameters: ['area', 'count'],
-        check: ({ area, count }) => wholeNumbers([
-            count,
-            ...['x', 'y', 'width', 'height'].map((key) => area === null || area === void 0 ? void 0 : area[key]),
-        ])
+        check: ({ area, count }) => wholeNumbers([count]) && isArea(area)
             ? []
             : ['needs `area`, `{ x, y, width, height }`, and `count`'],
         evaluate: ({ area, count }, { game, player }) => ({
@@ -61,6 +91,20 @@ const holds = (x, y) => ({
     y,
 });
 exports.holds = holds;
+/** There is a castle in the player's city on this tile, and not only in another of theirs. */
+const castleAt = (x, y) => ({
+    type: exports.CASTLE_AT,
+    x,
+    y,
+});
+exports.castleAt = castleAt;
+/** So many of the player's units are on dry land in one of these areas: nobody aboard a ship, and no ship. */
+const ashore = (areas, count) => ({
+    type: exports.ASHORE,
+    areas,
+    count,
+});
+exports.ashore = ashore;
 /** One of `civilization` (the player's own if not given) is dead, or none was ever there. */
 const fallen = (unit, civilization) => ({
     type: 'units-left',

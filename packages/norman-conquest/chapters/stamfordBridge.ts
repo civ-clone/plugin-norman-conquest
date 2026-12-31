@@ -20,13 +20,24 @@ import {
   tilesOf,
 } from './ground';
 import { daysPerTurn, yearOfDate } from '@civ-clone/core-scenario';
-import { LOST_REASON, fallen, story } from '../objectives';
+import { LOST_REASON, ashore, fallen, story } from '../objectives';
+import { Area } from '../Field';
 import Chapter from '../Chapter';
 import { Monarchy } from '@civ-clone/civ1-government/Governments';
 import { Road } from '@civ-clone/civ1-world/TileImprovements';
 import { stamfordBridge as terrain } from '../maps';
 
 export const BRIDGE = at(12, 8);
+
+/** The far bank of the Derwent: each row of the map, east of the river, which bends. */
+export const FAR_BANK: Area[] = terrain
+  .trim()
+  .split('\n')
+  .map((row, y) => {
+    const x = row.lastIndexOf('r') + 1;
+
+    return { x, y, width: row.length - x, height: 1 };
+  });
 
 /** The turn Eystein Orri's men reach the field from the ships, and how many of the Norse may be let go home. */
 export const ORRE_COMES = 13,
@@ -115,11 +126,7 @@ export const stamfordBridge: Chapter = {
   objectives: story('stamford-bridge', fallen(KingHarold), [
     {
       id: 'take-the-bridge',
-      condition: {
-        type: 'units-in-area',
-        area: { x: 13, y: 0, width: 13, height: 18 },
-        count: 3,
-      },
+      condition: ashore(FAR_BANK, 3),
     },
     {
       id: 'hardrada',

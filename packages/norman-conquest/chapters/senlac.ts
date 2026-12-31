@@ -22,8 +22,8 @@ import { senlac as terrain } from '../maps';
 // The battle has two chapters on one field: Harold's, who has only to be there when it is dark, and William's, who has
 //  until then.
 
-/** Half an hour a turn from nine in the morning: the light goes at about six, on the nineteenth. */
-export const DUSK = 19;
+/** Half an hour a turn from nine in the morning: the sun set at about five, and it was dark by the eighteenth. */
+export const DUSK = 18;
 
 /** The ridge the English stood on, and what of it is lost when hardly anyone is left there. */
 export const RIDGE: Position[] = tilesOf(terrain, 'h', [0, 0, 25, 8]),
@@ -50,7 +50,13 @@ const field = (chapter: 'senlac' | 'hastings', english: boolean): Scenario => ({
   calendar: {
     firstYear: yearOfDate({ year: 1066, month: 10, day: 14, hour: 9 }),
     yearsPerTurn: daysPerTurn(1 / 48, 1066),
-    lastYear: yearOfDate({ year: 1066, month: 10, day: 14, hour: 18 }),
+    // The last turn anybody fights in. Harold's chapter is won as the next one starts, in the dark.
+    lastYear: yearOfDate({
+      year: 1066,
+      month: 10,
+      day: 14,
+      hour: english ? 18 : 17,
+    }),
     lastYearReason: LOST_REASON,
   },
   seats: [
@@ -151,7 +157,7 @@ export const senlac: Chapter = {
       {
         id: 'until-dark',
         requires: ['the-afternoon'],
-        condition: { type: 'turn-reached', turn: DUSK - 1 },
+        condition: { type: 'turn-reached', turn: DUSK },
         wins: true,
       },
     ]

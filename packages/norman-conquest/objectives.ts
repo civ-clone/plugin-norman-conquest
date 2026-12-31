@@ -21,6 +21,7 @@ import Effect from '@civ-clone/core-rule/Effect';
 import Game from '@civ-clone/core-game/Game';
 import { Gold } from '@civ-clone/civ1-treasury/Yields';
 import Low from '@civ-clone/core-rule/Priorities/Low';
+import { NormanCastle } from './CityImprovements';
 import Moved from '@civ-clone/core-unit/Rules/Moved';
 import Player from '@civ-clone/core-player/Player';
 import Seated from '@civ-clone/civ1-player/Rules/Seated';
@@ -35,7 +36,21 @@ export const WON_REASON = 'norman-conquest-won',
 
 /** The condition types of the campaign's own. */
 export const HOLDS_PLACE = 'norman-conquest:holds-place',
-  FEW_IN_AREA = 'norman-conquest:few-in-area';
+  FEW_IN_AREA = 'norman-conquest:few-in-area',
+  CASTLE_AT = 'norman-conquest:castle-at',
+  ASHORE = 'norman-conquest:ashore';
+
+const isArea = (area: unknown): boolean =>
+    wholeNumbers(
+      ['x', 'y', 'width', 'height'].map((key) => (area as any)?.[key])
+    ),
+  cityAt = (game: Game, player: Player, x: unknown, y: unknown): City | null =>
+    game.cities
+      .getByPlayer(player)
+      .find(
+        (city: City): boolean =>
+          !city.destroyed() && city.tile().x() === x && city.tile().y() === y
+      ) ?? null;
 
 const wholeNumbers = (values: unknown[]): boolean =>
   values.every((value) => Number.isInteger(value) && (value as number) >= 0);
@@ -49,27 +64,53 @@ const conditionTypes: ObjectiveConditionType[] = [
     check: ({ x, y }) =>
       wholeNumbers([x, y]) ? [] : ['needs `x` and `y`, a tile’s'],
     evaluate: ({ x, y }, { game, player }) => ({
-      current: Number(
-        game.cities
-          .getByPlayer(player)
-          .some(
-            (city: City): boolean =>
-              !city.destroyed() &&
-              city.tile().x() === x &&
-              city.tile().y() === y
-          )
-      ),
+      current: Number(cityAt(game, player, x, y) !== null),
       target: 1,
+    }),
+  },
+  {
+    name: CASTLE_AT,
+    parameters: ['x', 'y'],
+    check: ({ x, y }) =>
+      wholeNumbers([x, y]) ? [] : ['needs `x` and `y`, a tile’s'],
+    evaluate: ({ x, y }, { game, player }) => {
+      const city = cityAt(game, player, x, y);
+
+      return {
+        current: Number(
+          city !== null &&
+            game.cityImprovements
+              .getByCity(city)
+              .some((improvement) => improvement instanceof NormanCastle)
+        ),
+        target: 1,
+      };
+    },
+  },
+  {
+    name: ASHORE,
+    parameters: ['areas', 'count'],
+    check: ({ areas, count }) =>
+      wholeNumbers([count]) && Array.isArray(areas) && areas.every(isArea)
+        ? []
+        : ['needs `areas`, a list of `{ x, y, width, height }`, and `count`'],
+    evaluate: ({ areas, count }, { game, player }) => ({
+      current: game.units
+        .getByPlayer(player)
+        .filter(
+          (unit: Unit): boolean =>
+            !unit.destroyed() &&
+            unit.tile().isLand() &&
+            (areas as Area[]).some((area) => isIn(unit.tile(), area))
+        ).length,
+      target: count as number,
     }),
   },
   {
     name: FEW_IN_AREA,
     parameters: ['area', 'count'],
     check: ({ area, count }) =>
-      wholeNumbers([
-        count,
-        ...['x', 'y', 'width', 'height'].map((key) => (area as any)?.[key]),
-      ])
+      wholeNumbers([count]) && isArea(area)
         ? []
         : ['needs `area`, `{ x, y, width, height }`, and `count`'],
     evaluate: ({ area, count }, { game, player }) => ({
@@ -91,6 +132,20 @@ export const holds = (x: number, y: number): ObjectiveCondition => ({
   type: HOLDS_PLACE,
   x,
   y,
+});
+
+/** There is a castle in the player's city on this tile, and not only in another of theirs. */
+export const castleAt = (x: number, y: number): ObjectiveCondition => ({
+  type: CASTLE_AT,
+  x,
+  y,
+});
+
+/** So many of the player's units are on dry land in one of these areas: nobody aboard a ship, and no ship. */
+export const ashore = (areas: Area[], count: number): ObjectiveCondition => ({
+  type: ASHORE,
+  areas,
+  count,
 });
 
 /** One of `civilization` (the player's own if not given) is dead, or none was ever there. */
