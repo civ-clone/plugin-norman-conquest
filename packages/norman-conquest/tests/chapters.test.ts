@@ -152,7 +152,7 @@ describe('norman-conquest: the chapters', (): void => {
         ['crossing', 3, { month: 9, day: 27 }],
         ['crossing', 19, { month: 10, day: 13 }],
         // Christmas Day, on the last turn there is.
-        ['crown', 24, { month: 12, day: 25 }],
+        ['crown', 26, { month: 12, day: 25 }],
       ] as const
     ).forEach(([id, turn, date]) =>
       expect(at(id, turn), `${id}, turn ${turn}`).to.be.closeTo(

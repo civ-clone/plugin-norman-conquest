@@ -78,7 +78,8 @@ export const crown: Chapter = {
     map: mapOf('crown', terrain),
     calendar: {
       firstYear: yearOfDate({ year: 1066, month: 10, day: 17 }),
-      yearsPerTurn: daysPerTurn(3, 1066),
+      // Just under three days a turn: the twenty-sixth is Christmas Day.
+      yearsPerTurn: daysPerTurn(69 / 25, 1066),
       lastYear: yearOfDate({ year: 1066, month: 12, day: 25 }),
       lastYearReason: LOST_REASON,
     },
