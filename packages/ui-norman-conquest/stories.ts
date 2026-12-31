@@ -20,8 +20,8 @@ import theCrossing from './art/stories/the-crossing.jpg';
 import theFeignedRetreat from './art/stories/the-feigned-retreat.jpg';
 import theShieldWall from './art/stories/the-shield-wall.jpg';
 import theSubmission from './art/stories/the-submission.jpg';
-import waitingForWind from './art/stories/waiting-for-wind.jpg';
 import williamLiftsHisHelm from './art/stories/william-lifts-his-helm.jpg';
+import theWindTurns from './art/stories/the-wind-turns.jpg';
 import yorkYields from './art/stories/york-yields.jpg';
 
 // How a chapter's objectives are told as it is played, on the same cloth as the campaign (`campaigns.ts`). A picture is
@@ -34,7 +34,7 @@ const pictures: { [step: string]: string } = {
   'stamford-bridge-hardrada/completed': ravenBannerFalls,
   'stamford-bridge-tostig': stamfordBridge,
   'stamford-bridge-orres-storm': longshipsOnTheHumber,
-  'crossing-cross': waitingForWind,
+  'crossing-cross': theWindTurns,
   'crossing-cross/completed': theCrossing,
   'crossing-pevensey': landingAtPevensey,
   'crossing-castle': castleAtHastings,
