@@ -2,6 +2,8 @@ import * as Civilizations from '@civ-clone/norman-conquest/Civilizations';
 import * as Improvements from '@civ-clone/norman-conquest/CityImprovements';
 import * as Leaders from '@civ-clone/norman-conquest/Leaders';
 import * as Units from '@civ-clone/norman-conquest/Units';
+import { COMBAT } from '@civ-clone/norman-conquest/content';
+import { FORMATION_NAMES } from '../formations';
 import { LOST_REASON, WON_REASON } from '@civ-clone/norman-conquest/objectives';
 import { NORSE_TO_FALL } from '@civ-clone/norman-conquest/chapters/fulford';
 import { NORSE_TO_SPARE } from '@civ-clone/norman-conquest/chapters/stamfordBridge';
@@ -48,6 +50,13 @@ describe('ui-norman-conquest translations', (): void => {
       has(`Improvement.${improvement}.name`, 'city');
       has(`Civilopedia.text.${improvement}`);
     });
+  });
+
+  it('name each formation the rules have', (): void => {
+    expect(Object.keys(FORMATION_NAMES)).to.have.members(
+      COMBAT.formations!.map(({ name }) => name)
+    );
+    Object.values(FORMATION_NAMES).forEach((key): void => has(key));
   });
 
   it('tell every chapter, before it, won and lost, and none there isn’t', (): void => {

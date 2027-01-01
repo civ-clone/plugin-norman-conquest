@@ -87,6 +87,11 @@ i18next.addResources('en', 'notification', {
     'Some of our men have run after the enemy, and left the line. Get them back to it.',
 });
 
+// What a soldier in the line has from it, beside what he is doing.
+i18next.addResources('en', 'default', {
+  'NormanConquest.shield-wall': 'Shield wall',
+});
+
 i18next.addResources('en', 'default', {
   // The chapters' rule sets, wherever a game or a save is named by its rules.
   'PluginSet.norman-conquest-fulford': '1066: The Road to York',

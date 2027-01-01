@@ -15,7 +15,7 @@
     "chapters": "node tools/write-chapters.js"
   },
   "devDependencies": {
-    "@civ-clone/base-battle": "^0.1.0",
+    "@civ-clone/base-battle": "^0.1.1",
     "@civ-clone/base-city-lifecycle": "^0.1.4",
     "@civ-clone/base-civilization-barbarian": "^0.1.1",
     "@civ-clone/base-diplomacy": "^0.1.15",
