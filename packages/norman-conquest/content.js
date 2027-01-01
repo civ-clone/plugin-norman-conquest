@@ -192,7 +192,7 @@ const registerContent = (game, { builds = [], hitPoints = [] }) => {
             defence.add(defence.value() * (exports.CASTLE_DEFENCE - 1), CityImprovements_1.NormanCastle.name);
         }
     })));
-    game.additionalData.register((0, base_battle_1.hitPointsData)());
+    game.additionalData.register((0, base_battle_1.hitPointsData)(), ...(0, base_battle_1.standingData)(game, exports.COMBAT));
     if (game.classes.get(CityImprovements_1.NormanCastle.name) === null) {
         game.classes.register(CityImprovements_1.NormanCastle);
     }

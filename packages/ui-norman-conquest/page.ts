@@ -72,6 +72,8 @@ import isoNorseWarrior from './art/iso/norsewarrior.png';
 import civ1Castle from './art/civ1/castle.png';
 import civ2Castle from './art/civ2/castle.png';
 import castle from './art/buildings/castle.png';
+import { showBattleStanding } from '@civ-clone/ui-client/lib/battleStanding';
+import { FORMATION_NAMES } from './formations';
 import { GameScope } from '@civ-clone/ui-platform/lib/registry';
 import { landmarkLooks } from '@civ-clone/ui-map/lib/landmarkLooks';
 import {
@@ -200,6 +202,7 @@ const civ2Anchors = {
 //  a unit is a disc in its player's colours with its initial, and on the 3D map each is drawn from built-in parts
 //  (`looks.ts`) wherever the model set has no model of its own for it.
 export default (scope: GameScope): void => {
+  showBattleStanding(scope, FORMATION_NAMES);
   Object.entries(ownUnitLooks).forEach(([unit, look]) =>
     scope.register(unitLooks, unit, look)
   );

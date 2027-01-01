@@ -25,6 +25,7 @@ import {
   combatRules,
   feintRules,
   hitPointsData,
+  standingData,
 } from '@civ-clone/base-battle';
 import {
   Yield as UnitYield,
@@ -337,7 +338,7 @@ export const registerContent = (
     )
   );
 
-  game.additionalData.register(hitPointsData());
+  game.additionalData.register(hitPointsData(), ...standingData(game, COMBAT));
 
   if (game.classes.get(NormanCastle.name) === null) {
     game.classes.register(NormanCastle);
