@@ -139,7 +139,7 @@ i18next.addResources('en', 'default', {
   'Civilopedia.text.NormanFoot':
     'Foot soldiers in mail, with spear and sword, from Normandy, Brittany, Flanders and France. They went up the hill at Hastings after the archers and before the horse.\n\nThey hold ground, or a town, as well as the knights do, and are sooner raised.',
   'Civilopedia.text.NormanArcher':
-    'Archers with short bows, and some with crossbows, mostly without mail. The English had few of their own.\n\nThey are weak when attacked, but come to little harm when they do the attacking: use them to wear a line down before others strike it.',
+    'Archers with short bows, and some with crossbows, mostly without mail. The English had few of their own.\n\nThey are weak when attacked, but come to little harm when they do the attacking: use them to wear a line down before others strike it. A shield wall is no shelter from them.',
   'Civilopedia.text.NormanShip':
     'One of the open ships built for the invasion in the spring and summer of 1066. It carries three units, horses and all.',
   'Civilopedia.text.NorseWarrior':
